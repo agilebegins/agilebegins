@@ -99,27 +99,37 @@ export const registrationService = {
     };
 
     const registration = existing
-      ? await registrationRepository.resetRejected(existing._id, details)
+      ? await registrationRepository.resetRejected(existing._id, {
+            ...details,
+            paymentStatus: PAYMENT_STATUS.VERIFIED,
+          })
       : await registrationRepository.create({
           userId: user._id,
           workshopId: workshop._id,
           ...details,
-          paymentStatus: PAYMENT_STATUS.PENDING,
+          paymentStatus: PAYMENT_STATUS.VERIFIED,
           confirmationMailSent: false,
           meetingLinkSent: false,
           attendance: false,
         });
 
-    // Best-effort acknowledgement: an SMTP failure must not block the
-    // registration itself.
+    // Free event — no admin payment verification needed. Confirm the seat
+    // immediately and send the confirmation email (with meeting details)
+    // straight to the student. SMTP failures never block the registration.
     await emailService
-      .sendAcknowledgementEmail({
+      .sendConfirmationEmail({
         email: registration.email,
         name: registration.name,
         workshop,
       })
+      .then(async () => {
+        await registrationRepository.updateEmailFlags(registration._id, {
+          confirmationMailSent: true,
+          meetingLinkSent: true,
+        });
+      })
       .catch((error) => {
-        console.error("Acknowledgement email failed:", error);
+        console.error("Confirmation email failed:", error);
       });
 
     // Best-effort admin alert with the student's basic details.

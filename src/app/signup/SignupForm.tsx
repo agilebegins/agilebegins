@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { safeReturnTo } from "@/lib/returnTo";
 
 interface ApiErrorBody {
   error?: string;
@@ -19,6 +20,8 @@ function getErrorMessage(body: ApiErrorBody, fallback: string): string {
 
 export default function SignupForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnTo = safeReturnTo(searchParams.get("next"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,7 +41,13 @@ export default function SignupForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ name, email, password, confirmPassword }),
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+          confirmPassword,
+          next: returnTo,
+        }),
       });
       const body = (await res.json().catch(() => ({}))) as ApiErrorBody;
 
@@ -55,7 +64,7 @@ export default function SignupForm() {
         return;
       }
 
-      router.push("/verify-email");
+      router.push(`/verify-email?next=${encodeURIComponent(returnTo)}`);
       router.refresh();
     } catch {
       setFormError("Network error. Please try again.");
@@ -67,7 +76,7 @@ export default function SignupForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="signup-name" className="text-sm text-neutral-900">
+        <label htmlFor="signup-name" className="font-label-mono-sm text-xs uppercase tracking-wide text-ink">
           Name
         </label>
         <input
@@ -78,7 +87,7 @@ export default function SignupForm() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Your full name"
-          className="rounded-lg border border-neutral-900 bg-white tracking-wide px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.name ? (
           <p className="text-sm text-red-600">{fieldErrors.name}</p>
@@ -86,7 +95,7 @@ export default function SignupForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="signup-email" className="text-sm text-neutral-900">
+        <label htmlFor="signup-email" className="font-label-mono-sm text-xs uppercase tracking-wide text-ink">
           Email
         </label>
         <input
@@ -97,7 +106,7 @@ export default function SignupForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
-          className="rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.email ? (
           <p className="text-sm text-red-600">{fieldErrors.email}</p>
@@ -105,7 +114,7 @@ export default function SignupForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="signup-password" className="text-sm text-neutral-900">
+        <label htmlFor="signup-password" className="font-label-mono-sm text-xs uppercase tracking-wide text-ink">
           Password
         </label>
         <input
@@ -116,7 +125,7 @@ export default function SignupForm() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="Minimum 8 characters"
-          className="rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.password ? (
           <p className="text-sm text-red-600">{fieldErrors.password}</p>
@@ -126,7 +135,7 @@ export default function SignupForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="signup-confirm-password"
-          className="text-sm text-neutral-900"
+          className="font-label-mono-sm text-xs uppercase tracking-wide text-ink"
         >
           Confirm password
         </label>
@@ -138,7 +147,7 @@ export default function SignupForm() {
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
           placeholder="Repeat your password"
-          className="rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.confirmPassword ? (
           <p className="text-sm text-red-600">{fieldErrors.confirmPassword}</p>
@@ -154,14 +163,14 @@ export default function SignupForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-accent px-4 py-2.5 text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-1 flex w-full items-center justify-center rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[4px_4px_0px_#000000] transition-all hover:bg-brand-blue hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Creating account..." : "Sign up"}
       </button>
 
       <p className="text-sm text-neutral-600">
         Already have an account?{" "}
-        <Link href="/login" className="text-brand underline">
+        <Link href={`/login?next=${encodeURIComponent(returnTo)}`} className="text-brand-blue underline">
           Log in
         </Link>
       </p>

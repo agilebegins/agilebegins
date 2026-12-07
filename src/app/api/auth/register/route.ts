@@ -5,6 +5,7 @@ import { authService } from "@/services/authService";
 import { setAuthCookies } from "@/lib/session";
 import { rateLimit } from "@/middlewares/rateLimit";
 import { RATE_LIMITS, RATE_LIMIT_SCOPE } from "@/lib/constants";
+import { safeReturnTo } from "@/lib/returnTo";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,10 @@ export async function POST(request: NextRequest) {
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) return fail(parsed.error);
 
-    const result = await authService.register(parsed.data);
+    const returnTo = safeReturnTo(
+      typeof body.next === "string" ? body.next : null
+    );
+    const result = await authService.register(parsed.data, returnTo);
     const response = ok({ user: result.user });
     return setAuthCookies(
       response,

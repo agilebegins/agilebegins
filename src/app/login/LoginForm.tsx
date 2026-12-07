@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { safeReturnTo } from "@/lib/returnTo";
+import { emitAuthChanged } from "@/lib/authEvents";
 
 interface ApiErrorBody {
   error?: string;
@@ -20,6 +22,7 @@ function getErrorMessage(body: ApiErrorBody, fallback: string): string {
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const returnTo = safeReturnTo(searchParams.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
@@ -56,17 +59,17 @@ export default function LoginForm() {
         return;
       }
 
-      const next = searchParams.get("next");
       const verified = body.user?.emailVerified !== false;
-      if (next && next.startsWith("/") && !next.startsWith("//")) {
-        router.push(verified ? next : "/verify-email");
-      } else if (body.user?.role === "admin") {
-        router.push("/admin");
-      } else if (!verified) {
-        router.push("/verify-email");
-      } else {
-        router.push("/app");
-      }
+      const destination = safeReturnTo(
+        searchParams.get("next"),
+        body.user?.role === "admin" ? "/admin" : "/"
+      );
+      emitAuthChanged();
+      router.push(
+        verified
+          ? destination
+          : `/verify-email?next=${encodeURIComponent(destination)}`
+      );
       router.refresh();
     } catch {
       setFormError("Network error. Please try again.");
@@ -78,7 +81,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="login-email" className="text-sm text-neutral-900">
+        <label htmlFor="login-email" className="font-label-mono-sm text-xs uppercase tracking-wide text-ink">
           Email
         </label>
         <input
@@ -89,7 +92,7 @@ export default function LoginForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
-          className="rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.email ? (
           <p className="text-sm text-red-600">{fieldErrors.email}</p>
@@ -97,7 +100,7 @@ export default function LoginForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="login-password" className="text-sm text-neutral-900">
+        <label htmlFor="login-password" className="font-label-mono-sm text-xs uppercase tracking-wide text-ink">
           Password
         </label>
         <input
@@ -108,7 +111,7 @@ export default function LoginForm() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="••••••••"
-          className="rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400"
+          className="rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
         />
         {fieldErrors.password ? (
           <p className="text-sm text-red-600">{fieldErrors.password}</p>
@@ -124,7 +127,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-accent px-4 py-2.5 text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-1 flex w-full items-center justify-center rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[4px_4px_0px_#000000] transition-all hover:bg-brand-blue hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Logging in..." : "Log in"}
       </button>
@@ -132,11 +135,11 @@ export default function LoginForm() {
       <div className="flex items-center justify-between text-sm">
         <p className="text-neutral-600">
           No account yet?{" "}
-          <Link href="/signup" className="text-brand underline">
+          <Link href={`/signup?next=${encodeURIComponent(returnTo)}`} className="text-brand-blue underline">
             Create one
           </Link>
         </p>
-        <Link href="/forgot-password" className="text-brand underline">
+        <Link href={`/forgot-password?next=${encodeURIComponent(returnTo)}`} className="text-brand-blue underline">
           Forgot password?
         </Link>
       </div>

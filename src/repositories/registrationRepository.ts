@@ -133,10 +133,14 @@ export const registrationRepository = {
       | "year"
       | "transactionId"
       | "screenshot"
-    >
+    > & {
+      /** Status to restore the row to. Defaults to PENDING. */
+      paymentStatus?: PaymentStatus;
+    }
   ): Promise<RegistrationDocument> {
     const db = await connectDB();
     const now = new Date();
+    const status = data.paymentStatus ?? PAYMENT_STATUS.PENDING;
     await db
       .collection<RegistrationDocument>(REGISTRATIONS)
       .updateOne(
@@ -144,7 +148,7 @@ export const registrationRepository = {
         {
           $set: {
             ...data,
-            paymentStatus: PAYMENT_STATUS.PENDING,
+            paymentStatus: status,
             confirmationMailSent: false,
             meetingLinkSent: false,
             createdAt: now,

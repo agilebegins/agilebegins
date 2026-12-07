@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import type { RoomMemberView } from "@/services/roomService";
-import { formatElapsed, presenceLabel } from "@/components/app/roomParts";
+import { formatElapsed, presenceLabel } from "@/components/room/roomParts";
 import { APP_SURFACE_HOVER, APP_SURFACE_PAGE } from "@/components/app/appTheme";
 import { ROOM_SIDES_HINT_STORAGE_KEY } from "@/lib/constants";
 

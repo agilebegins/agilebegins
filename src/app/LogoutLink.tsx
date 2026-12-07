@@ -4,7 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { emitAuthChanged } from "@/lib/authEvents";
 
-export function LogoutLink({ label }: { label: string }) {
+export function LogoutLink({
+  label,
+  className = "text-brand-blue underline",
+}: {
+  label: string;
+  className?: string;
+}) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -30,7 +36,7 @@ export function LogoutLink({ label }: { label: string }) {
       type="button"
       onClick={handleLogout}
       disabled={pending}
-      className="text-brand underline disabled:opacity-60"
+      className={`${className} disabled:cursor-not-allowed disabled:opacity-60`}
     >
       {pending ? "Logging out..." : label}
     </button>

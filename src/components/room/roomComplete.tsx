@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import RollingText from "@/components/RollingText";
+import RollingText from "@/components/ui/RollingText";
 import type { RoomSummaryView } from "@/services/roomService";
 
 /**

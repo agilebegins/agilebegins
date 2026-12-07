@@ -2,15 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { safeReturnTo } from "@/lib/returnTo";
 
 type Step = "request" | "reset" | "done";
 
 const PRIMARY_BTN =
-  "mt-1 flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-accent px-4 py-2.5 text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60";
+  "mt-1 flex w-full items-center justify-center rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[4px_4px_0px_#000000] transition-all hover:bg-brand-blue hover:text-white disabled:cursor-not-allowed disabled:opacity-60";
 const INPUT_CLS =
-  "rounded-lg border border-neutral-900 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-[1px_1px_0_0_#111111] outline-none placeholder:text-neutral-400";
+  "rounded border-2 border-border-dark bg-white px-3.5 py-2.5 text-sm text-ink shadow-[2px_2px_0px_#000000] outline-none placeholder:text-neutral-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20";
 
 export default function ForgotPasswordForm() {
+  const searchParams = useSearchParams();
+  const returnTo = safeReturnTo(searchParams.get("next"));
+  const loginHref = `/login?next=${encodeURIComponent(returnTo)}`;
   const [step, setStep] = useState<Step>("request");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -85,7 +90,7 @@ export default function ForgotPasswordForm() {
       <div className="mt-6 flex flex-col gap-4">
         {message ? <p className="text-sm text-neutral-600">{message}</p> : null}
         <Link
-          href="/login"
+          href={loginHref}
           className="flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-accent px-4 py-2.5 text-center text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111]"
         >
           Back to log in
@@ -138,7 +143,7 @@ export default function ForgotPasswordForm() {
         </button>
         <p className="text-sm text-neutral-600">
           Remembered it?{" "}
-          <Link href="/login" className="text-brand underline">
+          <Link           href={loginHref} className="text-brand underline">
             Back to log in
           </Link>
         </p>
@@ -174,7 +179,7 @@ export default function ForgotPasswordForm() {
       </button>
       <p className="text-sm text-neutral-600">
         Remembered it?{" "}
-        <Link href="/login" className="text-brand underline">
+        <Link href={loginHref} className="text-brand-blue underline">
           Back to log in
         </Link>
       </p>

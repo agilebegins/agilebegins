@@ -5,23 +5,23 @@ import { env } from "@/lib/env";
 import { Anton, Newsreader, Plus_Jakarta_Sans, Space_Mono, Yesteryear, Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 
 /* Self-hosted, optimized design-system fonts. Exposing CSS variables so the
    @utility rules in globals.css can reference them reliably. */
-const anton = Anton({ variable: "--font-display-hero", weight: "400", display: "swap" });
+const anton = Anton({ variable: "--font-anton", weight: "400", display: "swap" });
 const newsreader = Newsreader({
-  variable: "--font-headline-editorial-lg",
+  variable: "--font-newsreader",
   weight: ["400", "700"],
   display: "swap",
 });
 const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-headline-ui-lg",
+  variable: "--font-plus-jakarta",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
-const spaceMono = Space_Mono({ variable: "--font-label-mono-bold", weight: ["400", "700"], display: "swap" });
+const spaceMono = Space_Mono({ variable: "--font-space-mono", weight: ["400", "700"], display: "swap" });
 const yesteryear = Yesteryear({ variable: "--font-yesteryear", weight: ["400"], display: "swap" });
 
 const siteName = "Agile Begins";
@@ -62,8 +62,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
-      <body className={`${anton.variable} ${newsreader.variable} ${plusJakartaSans.variable} ${spaceMono.variable} ${yesteryear.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable, anton.variable, newsreader.variable, plusJakartaSans.variable, spaceMono.variable, yesteryear.variable)}>
+      <body suppressHydrationWarning>
         {children}
       </body>
     </html>
