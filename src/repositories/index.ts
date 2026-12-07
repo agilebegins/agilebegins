@@ -40,6 +40,21 @@ export async function ensureIndexes(): Promise<void> {
     .collection(COLLECTIONS.WORKSHOPS)
     .createIndex({ slug: 1 }, { unique: true });
 
+  await db.collection(COLLECTIONS.JAMS).createIndex(
+    { slug: 1 },
+    { unique: true }
+  );
+
+  await db.collection(COLLECTIONS.JAM_REGISTRATIONS).createIndex(
+    { jamId: 1, userId: 1 },
+    { unique: true }
+  );
+
+  await db.collection(COLLECTIONS.JAM_REGISTRATIONS).createIndex({
+    jamId: 1,
+    createdAt: -1,
+  });
+
   await db.collection(COLLECTIONS.REGISTRATIONS).createIndex(
     { userId: 1, workshopId: 1 },
     { unique: true }
@@ -177,6 +192,9 @@ export async function ensureIndexes(): Promise<void> {
 export const INDEX_SUMMARY = [
   "users.email — unique (one account per email)",
   "workshops.slug — unique",
+  "jams.slug — unique",
+  "jam_registrations (jamId + userId): unique (one seat per user and jam)",
+  "jam_registrations { jamId, createdAt }: attendee list",
   `registrations (userId + workshopId): unique (no double booking)`,
   "registrations.transactionId: unique (no duplicate payments)",
   `registrations { paymentStatus, createdAt } for dashboard sorting`,

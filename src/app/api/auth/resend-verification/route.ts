@@ -4,6 +4,7 @@ import { requireAuth } from "@/middlewares/auth";
 import { rateLimit } from "@/middlewares/rateLimit";
 import { authService } from "@/services/authService";
 import { RATE_LIMITS, RATE_LIMIT_SCOPE } from "@/lib/constants";
+import { safeReturnTo } from "@/lib/returnTo";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,10 @@ export async function POST(request: NextRequest) {
     if (blocked) return blocked;
 
     const user = await requireAuth(request);
-    await authService.resendVerification(user.email);
+    const returnTo = safeReturnTo(
+      request.nextUrl.searchParams.get("next")
+    );
+    await authService.resendVerification(user.email, returnTo);
 
     return ok({
       message: "Verification email sent. Check your inbox (and spam).",

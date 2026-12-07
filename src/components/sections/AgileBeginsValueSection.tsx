@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import RollingText from "@/components/RollingText";
+import RollingText from "@/components/ui/RollingText";
 
 const tiles = [
   { text: "Clear Roadmaps for Your Goals", bg: "bg-[#D6FF00]" },

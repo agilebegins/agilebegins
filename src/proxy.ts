@@ -2,13 +2,13 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { verifyAccessToken, type AccessTokenPayload } from "@/lib/tokens";
 import { COOKIE_NAMES, ROLES } from "@/lib/constants";
+import { safeReturnTo } from "@/lib/returnTo";
 
 /**
  * Proxy (Next 16's middleware) — optimistic route protection.
  *
- * /admin requires an admin token; /app requires any signed-in user.
- * /login and /signup bounce already-signed-in users to their home surface
- * (/app for students, /admin for admins) so they never see the forms again.
+ * /admin requires an admin token; /app and /profile require a signed-in user.
+ * /login and /signup send signed-in users to their requested return path.
  *
  * Access tokens live 15 minutes while sessions live 7 days via the refresh
  * cookie. Page navigations never run the client fetch wrapper, so when the
@@ -49,7 +49,10 @@ export async function proxy(request: NextRequest) {
   if (pathname === "/app" || pathname.startsWith("/app/")) {
     if (!payload) {
       const url = new URL("/login", request.url);
-      url.searchParams.set("next", "/app");
+      url.searchParams.set(
+        "next",
+        safeReturnTo(pathname + request.nextUrl.search, "/app")
+      );
       // A failed refresh leaves a dead refresh cookie behind; the login page
       // bounce would loop forever on it, so hand the user a clean slate.
       return withSessionCookies(NextResponse.redirect(url), refreshedCookies);
@@ -63,13 +66,38 @@ export async function proxy(request: NextRequest) {
     return withSessionCookies(NextResponse.next(), refreshedCookies);
   }
 
+  if (pathname === "/profile" || pathname.startsWith("/profile/")) {
+    if (!payload) {
+      const url = new URL("/login", request.url);
+      url.searchParams.set("next", pathname + request.nextUrl.search);
+      return withSessionCookies(NextResponse.redirect(url), refreshedCookies);
+    }
+    return withSessionCookies(NextResponse.next(), refreshedCookies);
+  }
+
   // Already signed in? Skip the auth forms and go straight home.
   if (pathname === "/login" || pathname === "/signup") {
     if (payload) {
+      const fallback = payload.role === ROLES.ADMIN ? "/admin" : "/";
+      let destination = safeReturnTo(
+        request.nextUrl.searchParams.get("next"),
+        fallback
+      );
+      if (destination === "/login" || destination === "/signup") {
+        destination = fallback;
+      } else if (
+        payload.role !== ROLES.ADMIN &&
+        (destination === "/admin" || destination.startsWith("/admin/"))
+      ) {
+        destination = "/";
+      } else if (
+        payload.role === ROLES.ADMIN &&
+        (destination === "/app" || destination.startsWith("/app/"))
+      ) {
+        destination = "/admin";
+      }
       return withSessionCookies(
-        NextResponse.redirect(
-          new URL(payload.role === ROLES.ADMIN ? "/admin" : "/app", request.url)
-        ),
+        NextResponse.redirect(new URL(destination, request.url)),
         refreshedCookies
       );
     }
@@ -145,5 +173,5 @@ function readCookie(cookies: string[], name: string): string | null {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/app/:path*", "/login", "/signup"],
+  matcher: ["/admin/:path*", "/app/:path*", "/profile/:path*", "/login", "/signup"],
 };

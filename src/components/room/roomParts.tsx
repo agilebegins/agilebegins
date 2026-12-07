@@ -1,4 +1,4 @@
-import Avatar from "@/components/app/Avatar";
+import Avatar from "@/components/room/Avatar";
 import type { RoomMemberView } from "@/services/roomService";
 
 export function presenceLabel(presence: RoomMemberView["presence"]): string {

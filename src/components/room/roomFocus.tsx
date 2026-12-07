@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import RollingText from "@/components/RollingText";
+import RollingText from "@/components/ui/RollingText";
 
 /**
  * Session goal: one lightweight input ("What are you working on?").

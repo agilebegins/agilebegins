@@ -44,19 +44,9 @@
   --spacing-gutter: 1.5rem;
   --spacing-gutter-mobile: 1rem;
 
-  /* Font family */
-  --font-display-hero: "Anton", sans-serif;
-  --font-headline-editorial-lg: "Newsreader", serif;
-  --font-headline-editorial-md: "Newsreader", serif;
-  --font-headline-editorial-italic: "Newsreader", serif;
-  --font-headline-ui-lg: "Plus Jakarta Sans", sans-serif;
-  --font-headline-ui-sm: "Plus Jakarta Sans", sans-serif;
-  --font-body-lg: "Plus Jakarta Sans", sans-serif;
-  --font-body-md: "Plus Jakarta Sans", sans-serif;
-  --font-label-mono-bold: "Space Mono", monospace;
-  --font-label-mono-sm: "Space Mono", monospace;
-  --font-ticker-text: "Space Mono", monospace;
-  --font-yesteryear: "Yesteryear", cursive;
+  /* Font family — next/font/google manages these CSS variables via distinct
+     raw variable names (--font-anton, --font-newsreader, etc.) applied on
+     <html> in layout.tsx. @utility rules reference them directly. */
 
   /* Animation */
   --animate-marquee: marquee 25s linear infinite;
@@ -67,41 +57,44 @@
    explicitly so Anton / Newsreader / Plus Jakarta Sans / Space Mono
    actually apply instead of falling back to the rounded body font. */
 @utility font-display-hero {
-  font-family: var(--font-display-hero);
+  font-family: var(--font-anton), sans-serif;
+}
+@utility font-sans {
+  font-family: var(--font-geist);
 }
 @utility font-headline-editorial-lg {
-  font-family: var(--font-headline-editorial-lg);
+  font-family: var(--font-newsreader), serif;
 }
 @utility font-headline-editorial-md {
-  font-family: var(--font-headline-editorial-md);
+  font-family: var(--font-newsreader), serif;
 }
 @utility font-headline-editorial-italic {
-  font-family: var(--font-headline-editorial-italic);
+  font-family: var(--font-newsreader), serif;
 }
 @utility font-headline-ui-lg {
-  font-family: var(--font-headline-ui-lg);
+  font-family: var(--font-plus-jakarta), sans-serif;
 }
 @utility font-headline-ui-sm {
-  font-family: var(--font-headline-ui-sm);
+  font-family: var(--font-plus-jakarta), sans-serif;
 }
 @utility font-body-lg {
-  font-family: var(--font-body-lg);
+  font-family: var(--font-plus-jakarta), sans-serif;
 }
 @utility font-body-md {
-  font-family: var(--font-body-md);
+  font-family: var(--font-plus-jakarta), sans-serif;
 }
 @utility font-label-mono-bold {
-  font-family: var(--font-label-mono-bold);
+  font-family: var(--font-space-mono), monospace;
 }
 @utility font-label-mono-sm {
-  font-family: var(--font-label-mono-sm);
+  font-family: var(--font-space-mono), monospace;
 }
 @utility font-ticker-text {
-  font-family: var(--font-ticker-text);
+  font-family: var(--font-space-mono), monospace;
 }
 
 @utility font-yesteryear {
-  font-family: var(--font-yesteryear);
+  font-family: var(--font-yesteryear), cursive;
 }
 
 @keyframes marquee {
@@ -200,8 +193,6 @@ button:hover .cube-roll-inner {
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

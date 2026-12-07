@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/middlewares/auth";
 import { getProfileCompletion, isEmailVerified } from "@/models/user";
-import RoomView from "@/components/app/RoomView";
+import RoomView from "@/components/room/RoomView";
 import { studyRoomRepository } from "@/repositories/studyRoomRepository";
 
 export const metadata: Metadata = {

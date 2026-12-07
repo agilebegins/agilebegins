@@ -1,15 +1,15 @@
 
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Ticker from "@/components/Ticker";
-import FourPillars from "@/components/sections/FourPillars";
-import MissionSheet from "@/components/sections/MissionSheet";
-import ActionPlan from "@/components/sections/ActionPlan";
-import ImpactBanner from "@/components/sections/ImpactBanner";
-import GetInvolved from "@/components/sections/GetInvolved";
-import MakerStories from "@/components/sections/MakerStories";
-import UpcomingEvents from "@/components/sections/UpcomingEvents";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/home/Navbar";
+import Hero from "@/components/home/Hero";
+import Ticker from "@/components/home/Ticker";
+import FourPillars from "@/components/home/FourPillars";
+import MissionSheet from "@/components/home/MissionSheet";
+import ActionPlan from "@/components/home/ActionPlan";
+import ImpactBanner from "@/components/home/ImpactBanner";
+import GetInvolved from "@/components/home/GetInvolved";
+import MakerStories from "@/components/home/MakerStories";
+import UpcomingEvents from "@/components/home/UpcomingEvents";
+import Footer from "@/components/home/Footer";
 
 export default function Page() {
   return (

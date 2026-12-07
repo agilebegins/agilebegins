@@ -4,18 +4,20 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LogoutLink } from "@/app/LogoutLink";
+import { safeReturnTo } from "@/lib/returnTo";
 
 type Status = "inbox" | "verifying" | "success" | "error";
 
 const PRIMARY_BTN =
-  "flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-accent px-4 py-2.5 text-center text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60";
+  "flex w-full items-center justify-center rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 text-center font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[4px_4px_0px_#000000] transition-all hover:bg-brand-blue hover:text-white disabled:cursor-not-allowed disabled:opacity-60";
 const SECONDARY_BTN =
-  "flex w-full items-center justify-center rounded-lg border-2 border-neutral-900 bg-white px-4 py-2.5 text-center text-sm font-normal tracking-wide text-neutral-900 uppercase shadow-[4px_4px_0_0_#111111] disabled:cursor-not-allowed disabled:opacity-60";
+  "flex w-full items-center justify-center rounded border-2 border-border-dark bg-white px-4 py-2.5 text-center font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[4px_4px_0px_#000000] transition-colors hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60";
 
 export default function VerifyEmailClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
+  const returnTo = safeReturnTo(searchParams.get("next"));
   const [status, setStatus] = useState<Status>(token ? "verifying" : "inbox");
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -46,7 +48,7 @@ export default function VerifyEmailClient() {
         setStatus("success");
         router.refresh();
         window.setTimeout(() => {
-          if (!cancelled) router.push("/app");
+          if (!cancelled) router.push(returnTo);
         }, 1500);
       } catch {
         if (!cancelled) {
@@ -58,16 +60,19 @@ export default function VerifyEmailClient() {
     return () => {
       cancelled = true;
     };
-  }, [token, router]);
+  }, [token, returnTo, router]);
 
   async function handleResend() {
     setMessage(null);
     setPending(true);
     try {
-      const res = await fetch("/api/auth/resend-verification", {
-        method: "POST",
-        credentials: "same-origin",
-      });
+      const res = await fetch(
+        `/api/auth/resend-verification?next=${encodeURIComponent(returnTo)}`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+        }
+      );
       const body = (await res.json().catch(() => ({}))) as {
         error?: string;
         message?: string;
@@ -100,7 +105,7 @@ export default function VerifyEmailClient() {
         setMessage("Your email is not verified yet. Click the link in your inbox.");
         return;
       }
-      router.push("/app");
+      router.push(returnTo);
       router.refresh();
     } catch {
       setMessage("Network error. Please try again.");
@@ -121,9 +126,9 @@ export default function VerifyEmailClient() {
     return (
       <div className="mt-4 flex flex-col gap-4">
         <p className="text-sm leading-relaxed text-neutral-600">
-          Your email is verified. Taking you to your dashboard...
+          Your email is verified. Taking you back...
         </p>
-        <Link href="/app" className={PRIMARY_BTN}>
+        <Link href={returnTo} className={PRIMARY_BTN}>
           Continue
         </Link>
       </div>

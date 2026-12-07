@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="w-full bg-ink text-white border-t-2 border-border-dark pt-space-3xl pb-space-2xl px-gutter">
@@ -27,20 +29,20 @@ export default function Footer() {
               Navigation
             </span>
             <nav className="flex flex-col gap-space-xs font-body-md text-sm">
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="#">
+              <Link href="/" className="text-surface-container-high hover:text-brand-lime transition-colors">
                 Home
-              </a>
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="#events">
+              </Link>
+              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/workshops">
                 Workshops
               </a>
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="#four-pillars">
+              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/about-us">
                 Our Purpose
               </a>
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="#get-involved">
-                College Groups
+              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/college-hqs">
+                College HQs
               </a>
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="#action-plan">
-                For Students
+              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/student-pros">
+                Student Pros
               </a>
             </nav>
           </div>

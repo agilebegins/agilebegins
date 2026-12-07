@@ -21,6 +21,7 @@ import {
   type UserDocument,
 } from "@/models/user";
 import { emailService } from "@/services/emailService";
+import { safeReturnTo } from "@/lib/returnTo";
 
 export interface AuthResult {
   user: PublicUser;
@@ -61,25 +62,33 @@ async function issueSession(user: UserDocument): Promise<{
  * Mints a verification link and emails it. Throws on SMTP failure so callers
  * can decide whether to surface it (resend) or swallow it (register).
  */
-async function dispatchVerificationEmail(user: UserDocument): Promise<void> {
+async function dispatchVerificationEmail(
+  user: UserDocument,
+  returnTo = "/"
+): Promise<void> {
   const token = await signPurposeToken({
     userId: user._id.toString(),
     purpose: TOKEN_PURPOSE.EMAIL_VERIFY,
   });
-  const verifyUrl = `${env.appUrl()}/verify-email?token=${encodeURIComponent(token)}`;
+  const verifyUrl = new URL("/verify-email", env.appUrl());
+  verifyUrl.searchParams.set("token", token);
+  verifyUrl.searchParams.set("next", safeReturnTo(returnTo));
   await emailService.sendVerificationEmail({
     email: user.email,
     name: user.name,
-    verifyUrl,
+    verifyUrl: verifyUrl.toString(),
   });
 }
 
 export const authService = {
-  async register(input: {
-    name: string;
-    email: string;
-    password: string;
-  }): Promise<AuthResult> {
+  async register(
+    input: {
+      name: string;
+      email: string;
+      password: string;
+    },
+    returnTo = "/"
+  ): Promise<AuthResult> {
     const existing = await userRepository.findByEmail(input.email);
     if (existing) {
       throw httpError.conflict(
@@ -99,7 +108,7 @@ export const authService = {
 
     // Best-effort: a mail failure must not block the account — the student
     // can resend the verification email from the "verify your email" screen.
-    await dispatchVerificationEmail(user).catch((error) => {
+    await dispatchVerificationEmail(user, returnTo).catch((error) => {
       console.error("Verification email failed:", error);
     });
 
@@ -133,7 +142,7 @@ export const authService = {
    * is already verified. SMTP failures are surfaced so the UI can tell the
    * student to try again.
    */
-  async resendVerification(email: string): Promise<void> {
+  async resendVerification(email: string, returnTo = "/"): Promise<void> {
     const user = await userRepository.findByEmail(email);
     if (!user) {
       throw httpError.notFound("Account not found.");
@@ -141,7 +150,7 @@ export const authService = {
     if (isEmailVerified(user)) {
       throw httpError.conflict("Your email is already verified.");
     }
-    await dispatchVerificationEmail(user);
+    await dispatchVerificationEmail(user, returnTo);
   },
 
   async login(input: { email: string; password: string }): Promise<AuthResult> {

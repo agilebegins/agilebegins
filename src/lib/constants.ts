@@ -2,6 +2,8 @@ export const COLLECTIONS = {
   USERS: "users",
   WORKSHOPS: "workshops",
   REGISTRATIONS: "registrations",
+  JAMS: "jams",
+  JAM_REGISTRATIONS: "jam_registrations",
   REFRESH_TOKENS: "refreshTokens",
   OTPS: "otps",
   MATCH_QUEUE: "match_queue",
@@ -65,6 +67,7 @@ export type TokenPurpose = (typeof TOKEN_PURPOSE)[keyof typeof TOKEN_PURPOSE];
 export const RATE_LIMITS = {
   AUTH: { limit: 10, windowMs: 60_000 },
   REGISTER: { limit: 5, windowMs: 10 * 60_000 },
+  JAM_REGISTER: { limit: 5, windowMs: 10 * 60_000 },
   EMAIL: { limit: 5, windowMs: 10 * 60_000 },
   MATCH_JOIN: { limit: 10, windowMs: 60_000 },
   MATCH_STATUS: { limit: 60, windowMs: 60_000 },
@@ -81,6 +84,7 @@ export const RATE_LIMITS = {
 export const RATE_LIMIT_SCOPE = {
   AUTH: "auth",
   REGISTER: "register",
+  JAM_REGISTER: "jam:register",
   EMAIL: "email",
   MATCH_JOIN: "match:join",
   MATCH_STATUS: "match:status",

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, X } from "lucide-react";
-import Avatar from "@/components/app/Avatar";
+import Avatar from "@/components/room/Avatar";
 import {
   APP_LINK_BRAND,
   APP_LIME_BADGE,

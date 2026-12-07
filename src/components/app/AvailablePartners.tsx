@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { apiFetch } from "@/lib/clientFetch";
-import Avatar from "@/components/app/Avatar";
-import RollingText from "@/components/RollingText";
+import Avatar from "@/components/room/Avatar";
+import RollingText from "@/components/ui/RollingText";
 import { APP_LIME_BADGE } from "@/components/app/appTheme";
 
 interface DirectoryUser {

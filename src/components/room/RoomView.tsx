@@ -7,12 +7,12 @@ import type {
   RoomStateView,
   RoomSummaryView,
 } from "@/services/roomService";
-import { PartnerPresence } from "@/components/app/roomParts";
-import { GoalEditor, FocusTimer, PresenceControls } from "@/components/app/roomFocus";
-import { TaskList } from "@/components/app/roomTasks";
-import { RoomChat } from "@/components/app/roomChat";
-import { SafetyMenu } from "@/components/app/roomSafety";
-import { SessionComplete, PartnerLeft } from "@/components/app/roomComplete";
+import { PartnerPresence } from "@/components/room/roomParts";
+import { GoalEditor, FocusTimer, PresenceControls } from "@/components/room/roomFocus";
+import { TaskList } from "@/components/room/roomTasks";
+import { RoomChat } from "@/components/room/roomChat";
+import { SafetyMenu } from "@/components/room/roomSafety";
+import { SessionComplete, PartnerLeft } from "@/components/room/roomComplete";
 import {
   ROOM_SIDES_HIDDEN,
   RoomEdgeTab,
@@ -22,7 +22,7 @@ import {
   readSidesSeen,
   writeSidesSeen,
   type RoomSidesSeen,
-} from "@/components/app/roomShell";
+} from "@/components/room/roomShell";
 import { APP_SURFACE_PAGE } from "@/components/app/appTheme";
 
 /** Room text uses the app typeface; the room has no site chrome around it. */

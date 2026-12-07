@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { apiFetch } from "@/lib/clientFetch";
 import { APP_SECONDARY_BUTTON } from "@/components/app/appTheme";
-import RollingText from "@/components/RollingText";
+import RollingText from "@/components/ui/RollingText";
 
 type FinderState =
   | { kind: "idle" }
