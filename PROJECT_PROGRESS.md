@@ -489,3 +489,17 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 - Jam registrations remain open while the schedule is marked Coming soon; admins can edit date/time or hide them until confirmed
 - Seat confirmation explains that Discord access will be shared after joining; no Discord URL is exposed before that flow is available
 - Verified: Jam source typecheck and targeted ESLint pass
+
+## 60. GitHub OAuth and Account Linking
+
+- Added GitHub OAuth authorization-code exchange with requested profile, verified-email, and repository scopes; access tokens are encrypted at rest and excluded from public user data
+- Bound OAuth state to an HttpOnly, short-lived callback cookie and the initiating account, and validate GitHub identity conflicts before linking
+- GitHub login only matches or creates accounts using GitHub-verified primary email; added a unique GitHub identity index
+- Verified: targeted ESLint, project TypeScript check, token encryption round-trip, and OAuth state validation
+
+## 61. GitHub Activity Profile and OAuth Buttons
+
+- Replaced stacked text OAuth actions with accessible, icon-only Google and GitHub buttons in a horizontal row
+- Added a server-rendered GitHub activity profile with a one-year contribution heatmap, owned public/private repository totals, commits, pull requests, issues, and follower counts
+- Activity is fetched only for the authenticated account through GitHub GraphQL; private repository activity is shown only in aggregate
+- Verified: targeted ESLint, project TypeScript check, and production build

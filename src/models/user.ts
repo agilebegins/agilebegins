@@ -37,6 +37,12 @@ export interface UserDocument extends UserProfile {
   emailVerified: boolean;
   /** Google subject id, set when the account is created or linked via Google. */
   googleId?: string;
+  /** GitHub subject id, set when the account is created or linked via GitHub. */
+  githubId?: string;
+  /** GitHub username, set when the account is created or linked via GitHub. */
+  githubUsername?: string;
+  /** Encrypted GitHub OAuth access token; server-only and excluded from public-user responses. */
+  githubAccessToken?: string;
   createdAt: Date;
   updatedAt: Date;
 }

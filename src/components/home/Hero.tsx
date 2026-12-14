@@ -22,7 +22,7 @@ export default function Hero() {
         {/* Top sticker chip index */}
         <div className="flex items-center gap-space-sm mb-space-lg flex-wrap justify-center">
           <span className="inline-block bg-brand-lime text-ink font-label-mono-bold text-xs px-3 py-1 rounded shadow-[3px_3px_0px_#000000] border-2 border-border-dark uppercase rotate-[-2deg]">
-            STUDENT MAKER COLLECTIVE
+            FIRST OF ITS KIND IN AP & TG
           </span>
           <span className="inline-block bg-brand-blue text-white font-label-mono-bold text-xs px-3 py-1 rounded shadow-[3px_3px_0px_#000000] border-2 border-border-dark uppercase rotate-[2deg]">
             100% OPEN SOURCE ✦ PEER LED
@@ -39,10 +39,10 @@ export default function Hero() {
               <School size={16} strokeWidth={2} />
             </div>
             <p className="font-headline-ui-sm text-sm font-bold leading-tight text-ink">
-              Sree Buddha College of Eng.
+              Aditya University
             </p>
             <p className="font-label-mono-sm text-[11px] text-on-surface-variant mt-1">
-              Pattoor • 420+ Makers Active
+              Kakinada, India
             </p>
             <div className="mt-3 w-full h-18 bg-surface-container-high rounded overflow-hidden border-2 border-border-dark">
               <img
@@ -57,7 +57,7 @@ export default function Hero() {
           <div className="hidden xl:block absolute -right-10 top-10 w-64 bg-surface-canvas p-4 rounded border-2 border-border-dark shadow-[4px_4px_0px_#000000] rotate-[2deg] hover:rotate-0 transition-transform duration-200 text-left z-20">
             <div className="flex items-center justify-between border-b-2 border-border-dark pb-2 mb-2">
               <span className="font-label-mono-bold text-xs uppercase text-brand-blue">
-                Maker / Sep
+                Pro / Sep
               </span>
               <Star size={16} strokeWidth={2} />
             </div>
@@ -71,7 +71,7 @@ export default function Hero() {
               </div>
               <div>
                 <p className="font-headline-ui-sm text-sm font-bold text-ink leading-none">
-                  Ryyan Safar
+                  Lokesh Botcha
                 </p>
                 <p className="font-label-mono-sm text-[11px] text-brand-lime-dark font-bold mt-1">
                   “I hope this works”
@@ -79,7 +79,7 @@ export default function Hero() {
               </div>
             </div>
             <span className="inline-block bg-brand-lime text-ink font-label-mono-bold text-[10px] px-2 py-0.5 rounded border border-border-dark uppercase">
-              3D Biosensor Rig
+              First commit
             </span>
           </div>
           {/* Hero headline */}

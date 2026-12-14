@@ -86,6 +86,11 @@ export const env = {
     clientSecret: required("GOOGLE_CLIENT_SECRET"),
   }),
 
+  github: () => ({
+    clientId: required("GITHUB_CLIENT_ID"),
+    clientSecret: required("GITHUB_CLIENT_SECRET"),
+  }),
+
   upi: () => ({
     id: optional("UPI_ID"),
     qrSrc: optional("UPI_QR_SRC"),

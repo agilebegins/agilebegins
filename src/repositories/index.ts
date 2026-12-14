@@ -35,6 +35,13 @@ export async function ensureIndexes(): Promise<void> {
     { email: 1 },
     { unique: true }
   );
+  await db.collection(COLLECTIONS.USERS).createIndex(
+    { githubId: 1 },
+    {
+      unique: true,
+      partialFilterExpression: { githubId: { $type: "string" } },
+    }
+  );
 
   await db
     .collection(COLLECTIONS.WORKSHOPS)
