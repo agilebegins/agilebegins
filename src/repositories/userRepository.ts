@@ -23,6 +23,13 @@ export const userRepository = {
       .findOne({ _id: id });
   },
 
+  async findByGithubId(githubId: string): Promise<UserDocument | null> {
+    const db = await connectDB();
+    return db
+      .collection<UserDocument>(COLLECTIONS.USERS)
+      .findOne({ githubId });
+  },
+
   async create(user: NewUser): Promise<UserDocument> {
     const db = await connectDB();
     const _id = new ObjectId();
@@ -57,6 +64,9 @@ export const userRepository = {
         | "name"
         | "emailVerified"
         | "googleId"
+        | "githubId"
+        | "githubUsername"
+        | "githubAccessToken"
         | "displayName"
         | "avatarUrl"
         | "learningInterests"
