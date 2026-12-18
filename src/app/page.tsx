@@ -24,7 +24,7 @@ export default function Page() {
           <ActionPlan />
           <ImpactBanner />
           <GetInvolved />
-          <MakerStories />
+          {/* <MakerStories /> */}
           <UpcomingEvents />
         </div>
       </main>

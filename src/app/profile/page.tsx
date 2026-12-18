@@ -3,15 +3,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthHeader } from "@/app/AuthHeader";
 import { LogoutLink } from "@/app/LogoutLink";
+import BuilderProfileExperience from "@/components/app/BuilderProfileExperience";
 import { loadGithubActivity, type GithubActivity } from "@/lib/githubActivity";
 import { getSessionUser } from "@/middlewares/auth";
-import { isEmailVerified } from "@/models/user";
+import { getBuilderProfileCompletion } from "@/models/user";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your profile",
-  description: "View your AgileBegins account and GitHub activity.",
+  title: "Builder profile",
+  description: "Showcase your builder profile and GitHub activity.",
 };
 
 function contributionColor(count: number): string {
@@ -238,84 +239,44 @@ export default async function ProfilePage() {
     user.githubId && user.githubAccessToken
       ? await loadGithubActivity(user.githubAccessToken)
       : null;
-  const displayName = user.displayName?.trim() || user.name;
-  const verified = isEmailVerified(user);
+  const initialProfile = {
+    fullName: user.fullName ?? "",
+    collegeAisheCode: user.collegeAisheCode ?? "",
+    collegeName: user.collegeName ?? "",
+    isVerifiedCollege: user.isVerifiedCollege === true,
+    graduationYear: user.graduationYear ?? null,
+    builderTracks: user.builderTracks ?? [],
+    discordUsername: user.discordUsername ?? "",
+  };
+  const profileCompleted = getBuilderProfileCompletion(user);
+  const githubUsername =
+    githubActivity?.kind === "ready"
+      ? githubActivity.activity.login
+      : user.githubUsername;
 
   return (
     <main className="min-h-screen bg-surface px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto w-full max-w-5xl">
-        <AuthHeader />
-
-        <header className="mt-8 border-b-2 border-border-dark pb-5">
-          <p className="font-label-mono-sm text-xs uppercase tracking-widest text-brand-blue">
-            Your account
-          </p>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="font-display-hero text-3xl uppercase tracking-wide text-ink">
-                {displayName}
-              </h1>
-              <p className="mt-1 text-sm text-on-surface-variant">
-                Agile Begins profile
-              </p>
-            </div>
-            <span className="rounded border border-border-dark/20 bg-surface-canvas px-3 py-1.5 font-label-mono-sm text-xs uppercase text-ink">
-              {user.role}
-            </span>
-          </div>
-        </header>
-
-        <section className="mt-6 rounded border-2 border-border-dark bg-surface-canvas p-5 shadow-[4px_4px_0px_#000000] sm:p-7">
-          <h2 className="font-label-mono-bold text-sm uppercase tracking-wide text-ink">
-            Account details
-          </h2>
-          <dl className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            <div>
-              <dt className="font-label-mono-sm text-xs uppercase tracking-wide text-on-surface-variant">
-                Email
-              </dt>
-              <dd className="mt-1 break-all text-sm text-ink">{user.email}</dd>
-            </div>
-            <div>
-              <dt className="font-label-mono-sm text-xs uppercase tracking-wide text-on-surface-variant">
-                Email status
-              </dt>
-              <dd className="mt-1 text-sm text-ink">
-                {verified ? (
-                  "Verified"
-                ) : (
-                  <Link
-                    href="/verify-email?next=%2Fprofile"
-                    className="text-brand-blue underline underline-offset-2"
-                  >
-                    Verify your email
-                  </Link>
-                )}
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <GitHubActivitySection
-          githubId={user.githubId}
-          githubUsername={user.githubUsername}
-          activityResult={githubActivity}
-        />
-
-        <section className="mt-6 flex flex-col gap-4 rounded border-2 border-border-dark bg-surface-canvas p-5 shadow-[4px_4px_0px_#000000] sm:flex-row sm:items-center sm:justify-between sm:p-7">
-          <div>
-            <h2 className="font-label-mono-bold text-sm uppercase tracking-wide text-ink">
-              Settings
-            </h2>
-            <p className="mt-1 text-sm text-on-surface-variant">
-              Sign out of your AgileBegins account.
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-4">
+          <AuthHeader />
           <LogoutLink
             label="Log out"
-            className="inline-flex shrink-0 items-center justify-center rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 font-label-mono-bold text-xs uppercase tracking-wide text-ink shadow-[3px_3px_0px_#000000] transition-all hover:bg-brand-blue hover:text-white"
+            className="shrink-0 rounded border border-border-dark/20 px-3 py-2 text-xs font-medium text-on-surface-variant transition hover:border-border-dark hover:text-ink"
           />
-        </section>
+        </div>
+
+        <BuilderProfileExperience
+          initialProfile={initialProfile}
+          profileCompleted={profileCompleted}
+          githubConnected={Boolean(user.githubId)}
+          githubUsername={githubUsername}
+        >
+          <GitHubActivitySection
+            githubId={user.githubId}
+            githubUsername={user.githubUsername}
+            activityResult={githubActivity}
+          />
+        </BuilderProfileExperience>
       </div>
     </main>
   );

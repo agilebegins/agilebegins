@@ -6,7 +6,7 @@ export default function MissionSheet() {
       <div className="max-w-4xl w-full bg-surface-canvas p-8 sm:p-14 rounded border-2 border-border-dark shadow-[6px_6px_0px_#000000] rotate-[-0.75deg] hover:rotate-0 transition-transform duration-300 relative">
         <div className="flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 mb-space-sm">
-            <span className="material-symbols-outlined text-brand-blue text-[32px]"><Target /></span>
+            <span className="text-brand-blue text-[32px]"><Target /></span>
             <span className="font-label-mono-bold text-sm tracking-widest text-ink uppercase">
               THE PLAYBOOK
             </span>
@@ -26,7 +26,7 @@ export default function MissionSheet() {
             href="#action-plan"
           >
             <span>SEE HOW WE ROLL</span>
-            <span className="material-symbols-outlined text-[18px]"><ArrowRight /></span>
+            <span className="text-[18px]"><ArrowRight /></span>
           </a>
         </div>
       </div>

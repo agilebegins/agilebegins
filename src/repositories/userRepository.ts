@@ -72,6 +72,13 @@ export const userRepository = {
         | "learningInterests"
         | "learningGoals"
         | "studyAvailability"
+        | "fullName"
+        | "collegeAisheCode"
+        | "collegeName"
+        | "isVerifiedCollege"
+        | "graduationYear"
+        | "builderTracks"
+        | "discordUsername"
       >
     >
   ): Promise<void> {
