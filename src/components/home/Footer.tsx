@@ -32,9 +32,9 @@ export default function Footer() {
               <Link href="/" className="text-surface-container-high hover:text-brand-lime transition-colors">
                 Home
               </Link>
-              <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/workshops">
-                Workshops
-              </a>
+              <Link href="/jams-sessions" className="text-surface-container-high hover:text-brand-lime transition-colors">
+                Jams & Sessions
+              </Link>
               <a className="text-surface-container-high hover:text-brand-lime transition-colors" href="/about-us">
                 Our Purpose
               </a>
@@ -69,9 +69,14 @@ export default function Footer() {
         <div className="border-t border-white/20 pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-label-mono-sm text-xs text-surface-container-high">
           <div>© 2026 AgileBegins. Built by students, for students.</div>
           <div className="flex items-center gap-space-lg">
-            <a className="hover:text-brand-lime transition-colors" href="#">
+            <Link
+              className="hover:text-brand-lime transition-colors"
+              href="https://discord.gg/MBEkgk7Kp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               DISCORD
-            </a>
+            </Link>
             <a className="hover:text-brand-lime transition-colors" href="#">
               GITHUB
             </a>

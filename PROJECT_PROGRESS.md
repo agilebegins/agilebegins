@@ -503,3 +503,34 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 - Added a server-rendered GitHub activity profile with a one-year contribution heatmap, owned public/private repository totals, commits, pull requests, issues, and follower counts
 - Activity is fetched only for the authenticated account through GitHub GraphQL; private repository activity is shown only in aggregate
 - Verified: targeted ESLint, project TypeScript check, and production build
+
+## 62. Public Catalog Route: `/workshops` → `/jams-sessions`
+
+- Renamed the public workshop catalog route from `/workshops` to `/jams-sessions` so the navbar label "Jams & Sessions" matches its destination.
+- `src/app/workshops/page.tsx` removed; new `src/app/jams-sessions/page.tsx` (dynamic, SSR) renders the jam catalog (`WorkshopsHero`, `WorkshopSprintsList`, `HowSprintsWork`, `OpenSourceArchive`, `HostSprintCallout`) with metadata title "Jams & Sessions".
+- `src/components/home/Footer.tsx`: Navigation link changed from `/workshops` / "Workshops" (`<a>`) to `/jams-sessions` / "Jams & Sessions" (`<Link>`, per `next/no-html-link-for-pages`).
+- `src/app/jams/[slug]/page.tsx`: "← All jams" back-link updated from `/workshops#upcoming-sprints` to `/jams-sessions#upcoming-sprints`.
+- Navbar already linked to `/jams-sessions` with label "Jams & Sessions"; no change needed there.
+- `/api/workshops` and `/api/workshops/[slug]` API endpoints untouched (separate concern).
+- Verified: `lint` (0 errors), `typecheck`, `build` all pass; build route table lists `/jams-sessions` and no `/workshops` page.
+
+## 63. Self-hosted Fonts and Discord Invite
+
+- Made font fallback metric adjustment and preloading explicit for all root `next/font/google` fonts.
+- Registered the bundled Cal Sans font through `next/font/local`, attaching all font variables to `<html>` and mapping Tailwind's `font-sans` token to Geist.
+- Removed the external Material Symbols stylesheet; the affected icons are rendered with Lucide SVGs.
+- Updated Discord-specific navigation, hero, footer, and student-pros CTA links to the supplied invite.
+- Verified: ESLint (0 errors), TypeScript check, production build, and generated HTML font preload output.
+
+## 64. Local AISHE Campus Search
+
+- Added `aishe-institutions-list` as a local dataset dependency and load its complete AISHE JSON into the server-side college search route.
+- Kept custom priority overrides opt-in and empty by default, so results follow the source dataset unless a specific override is added.
+- Implemented normalized server-side prefix-first/substring matching across AISHE code, name, city, district, state, and aliases; only the response is capped at 50 matches.
+- Added a 200 ms debounced campus autocomplete with verified selection and an unverified manual-entry fallback.
+
+## 65. Builder Profile Setup and Showcase
+
+- Added separate builder-profile fields and a server-derived `profileCompleted` status without changing Companion Mode's `profileComplete` onboarding.
+- Added authenticated builder-profile read/save APIs; verified campuses are checked against the local AISHE directory before saving.
+- Added the incomplete setup form, completed builder showcase with opt-in editing, GitHub identity/activity, and session-dismissible navbar reminder.

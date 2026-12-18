@@ -7,10 +7,11 @@ import { User } from "lucide-react";
 import Image from "next/image";
 import { apiFetch } from "@/lib/clientFetch";
 import { onAuthChanged } from "@/lib/authEvents";
+import CompleteProfileCallout from "@/components/CompleteProfileCallout";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Workshops", href: "/workshops" },
+  { label: "Jams & Sessions", href: "/jams-sessions" },
   { label: "Our Purpose", href: "/purpose" },
   { label: "College HQs", href: "/college-hqs" },
   { label: "Student Pros", href: "/student-pros" },
@@ -21,7 +22,12 @@ const tickerText =
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [user, setUser] = useState<{ id?: string; email?: string; name?: string } | null>(null);
+  const [user, setUser] = useState<{
+    id?: string;
+    email?: string;
+    name?: string;
+    profileCompleted: boolean;
+  } | null>(null);
   const loginHref = `/login?next=${encodeURIComponent(pathname || "/")}`;
 
   useEffect(() => {
@@ -32,10 +38,22 @@ export default function Navbar() {
         const res = await apiFetch("/api/auth/me");
         if (res.ok) {
           const body = (await res.json()) as {
-            user?: { id?: string; email?: string; name?: string };
+            user?: {
+              id?: string;
+              email?: string;
+              name?: string;
+              profileCompleted?: boolean;
+            };
           };
           if (isMounted) {
-            setUser(body.user ?? null);
+            setUser(
+              body.user
+                ? {
+                    ...body.user,
+                    profileCompleted: body.user.profileCompleted ?? true,
+                  }
+                : null
+            );
           }
         } else {
           if (isMounted) {
@@ -80,7 +98,7 @@ export default function Navbar() {
 
       <div className="h-20 w-full px-gutter flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="#" className="flex items-center gap-2.5 group" aria-label="AgileBegins home">
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="AgileBegins home">
               <Image
                 src="/logos/main-icon.png"
                 alt="AgileBegins"
@@ -117,21 +135,31 @@ export default function Navbar() {
           })}
         </nav>
         <div className="flex items-center gap-space-md">
-          <Link
-            href="#get-involved"
+          <a
+            href="https://discord.gg/MBEkgk7Kp"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-brand-lime text-ink font-label-mono-bold text-xs px-5 py-2.5 rounded border-2 border-border-dark shadow-[4px_4px_0px_#000000] hover:bg-brand-blue hover:text-white hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000000] transition-all uppercase"
           >
             JOIN DISCORD
-          </Link>
+          </a>
           {user ? (
-            <Link
-              href="/profile"
-              aria-label="Profile"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded border-2 border-border-dark bg-brand-blue text-brand-blue-light shadow-[2px_2px_0px_#000000] transition-colors hover:bg-brand-blue hover:text-white sm:h-10 sm:w-auto sm:gap-2 sm:px-3"
-            >
-              <User size={18} strokeWidth={2} />
-              
-            </Link>
+            <div className="relative">
+              <Link
+                href="/profile"
+                aria-label="Profile"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded border-2 border-border-dark bg-brand-blue text-brand-blue-light shadow-[2px_2px_0px_#000000] transition-colors hover:bg-brand-blue hover:text-white sm:h-10 sm:w-auto sm:gap-2 sm:px-3"
+              >
+                <User size={18} strokeWidth={2} />
+              </Link>
+              {user.id && (
+                <CompleteProfileCallout
+                  userId={user.id}
+                  profileCompleted={user.profileCompleted}
+                  isOnProfilePage={pathname === "/profile"}
+                />
+              )}
+            </div>
           ) : (
             <Link
               href={loginHref}

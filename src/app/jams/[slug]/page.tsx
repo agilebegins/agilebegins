@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
-import JamRegistrationForm from "@/components/workshops/JamRegistrationForm";
+import JamRegistrationForm from "@/components/jams-sessions/JamRegistrationForm";
 import { getSessionUser } from "@/middlewares/auth";
 import { isEmailVerified } from "@/models/user";
 import { jamRepository } from "@/repositories/jamRepository";
@@ -59,7 +59,7 @@ export default async function JamDetailsPage({ params }: JamPageProps) {
       <main className="min-h-screen bg-surface px-gutter pb-space-3xl pt-32">
         <article className="mx-auto w-full max-w-4xl">
           <Link
-            href="/workshops#upcoming-sprints"
+            href="/jams-sessions#upcoming-sprints"
             className="font-label-mono-bold text-xs uppercase tracking-wide text-brand-blue underline"
           >
             ← All jams

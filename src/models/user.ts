@@ -1,5 +1,6 @@
 import type { ObjectId } from "mongodb";
 import type { Role } from "@/lib/constants";
+import type { BuilderTrack } from "@/validators/builderProfile";
 import type { StudyAvailability } from "@/validators/profile";
 
 /**
@@ -27,7 +28,17 @@ export interface UserProfile {
   studyAvailability?: StudyAvailability;
 }
 
-export interface UserDocument extends UserProfile {
+export interface BuilderProfileFields {
+  fullName?: string;
+  collegeAisheCode?: string;
+  collegeName?: string;
+  isVerifiedCollege?: boolean;
+  graduationYear?: number;
+  builderTracks?: BuilderTrack[];
+  discordUsername?: string;
+}
+
+export interface UserDocument extends UserProfile, BuilderProfileFields {
   _id: ObjectId;
   name: string;
   email: string;
@@ -53,7 +64,8 @@ export type NewUser = Omit<UserDocument, "_id" | "createdAt" | "updatedAt">;
 /**
  * The safe user shape exposed to clients. `emailVerified` lets the UI show a
  * "verify your email" step without another round trip. Profile fields plus a
- * server-computed `profileComplete` flag drive the /app onboarding flow.
+ * server-computed `profileComplete` and `profileCompleted` flags drive
+ * Companion Mode and builder-profile onboarding independently.
  */
 export interface PublicUser extends UserProfile {
   id: string;
@@ -62,6 +74,7 @@ export interface PublicUser extends UserProfile {
   role: Role;
   emailVerified: boolean;
   profileComplete: boolean;
+  profileCompleted: boolean;
   missingProfileFields: Array<keyof UserProfile>;
 }
 
@@ -118,6 +131,30 @@ export function getProfileCompletion(user: Pick<UserDocument, keyof UserProfile>
   return { complete: missing.length === 0, missing };
 }
 
+export function getBuilderProfileCompletion(
+  user: Pick<UserDocument, keyof BuilderProfileFields>
+): boolean {
+  const hasCollege = Boolean(user.collegeName?.trim());
+  const collegeCodeIsValid =
+    user.isVerifiedCollege === true
+      ? Boolean(user.collegeAisheCode?.trim())
+      : !user.collegeAisheCode?.trim();
+  const tracks = Array.isArray(user.builderTracks)
+    ? user.builderTracks.filter((track) => typeof track === "string")
+    : [];
+
+  return Boolean(
+    user.fullName?.trim().length &&
+      hasCollege &&
+      collegeCodeIsValid &&
+      user.graduationYear &&
+      user.graduationYear >= 2025 &&
+      user.graduationYear <= 2030 &&
+      tracks.length > 0 &&
+      user.discordUsername?.trim().length
+  );
+}
+
 export function toPublicUser(user: UserDocument): PublicUser {
   const { complete, missing } = getProfileCompletion(user);
   return {
@@ -132,6 +169,7 @@ export function toPublicUser(user: UserDocument): PublicUser {
     learningGoals: user.learningGoals,
     studyAvailability: user.studyAvailability,
     profileComplete: complete,
+    profileCompleted: getBuilderProfileCompletion(user),
     missingProfileFields: missing,
   };
 }

@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import Ticker from "@/components/home/Ticker";
-import WorkshopsHero from "@/components/workshops/WorkshopsHero";
-import WorkshopSprintsList from "@/components/workshops/WorkshopSprintsList";
-import HowSprintsWork from "@/components/workshops/HowSprintsWork";
-import OpenSourceArchive from "@/components/workshops/OpenSourceArchive";
-import HostSprintCallout from "@/components/workshops/HostSprintCallout";
+import WorkshopsHero from "@/components/jams-sessions/WorkshopsHero";
+import WorkshopSprintsList from "@/components/jams-sessions/WorkshopSprintsList";
+import HowSprintsWork from "@/components/jams-sessions/HowSprintsWork";
+import OpenSourceArchive from "@/components/jams-sessions/OpenSourceArchive";
+import HostSprintCallout from "@/components/jams-sessions/HostSprintCallout";
 import { jamService } from "@/services/jamService";
 
 export const metadata: Metadata = {
-  title: "Workshops",
-  description: "Practical live workshops that turn learning into building.",
+  title: "Jams & Sessions",
+  description: "Practical live jams and peer sessions that turn learning into building.",
 };
 
 export const dynamic = "force-dynamic";
 
-export default async function WorkshopsPage() {
+export default async function JamsSessionsPage() {
   const jams = await jamService.listPublic();
   return (
     <>

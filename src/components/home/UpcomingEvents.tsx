@@ -8,6 +8,7 @@ import {
   FileText,
   Briefcase,
 } from "lucide-react";
+import Link from "next/link";
 
 type JamEvent = {
   date: string;
@@ -38,24 +39,26 @@ const events: JamEvent[] = [
     variant: "lime",
   },
   {
-    date: "002 • DEC 12 • 7:00 PM",
-    icon: "ai",
-    title: "How Pros deal with AI?",
+    date: "002 • COMING SOON",
+    icon: "git",
+    title: "Git & GitHub for Students",
     badge: "UPCOMING",
     variant: "blue",
   },
   {
     date: "003 • COMING SOON",
+    icon: "ai",
+    title: "How Pros deal with AI?",
+    
+    variant: "blue",
+  },
+  {
+    date: "004 • COMING SOON",
     icon: "portfolio",
     title: "Build Your First Portfolio",
     variant: "lime",
   },
-  {
-    date: "004 • COMING SOON",
-    icon: "git",
-    title: "Git & GitHub for Students",
-    variant: "blue",
-  },
+  
   {
     date: "005 • COMING SOON",
     icon: "resume",
@@ -91,7 +94,7 @@ export default function UpcomingEvents() {
             href="#"
           >
             <span>VIEW CALENDAR</span>
-            <span className="material-symbols-outlined text-[18px]">
+            <span className="text-[18px]">
               <Calendar />
             </span>
           </a>
@@ -102,9 +105,9 @@ export default function UpcomingEvents() {
             const lime = event.variant === "lime";
             const Icon = iconMap[event.icon];
             return (
-              <a
+              <Link
                 key={event.title}
-                href="#"
+                href="/jams-sessions"
                 className="relative overflow-hidden p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
               >
                 {/* Vertical center-outward expanding hover fill */}
@@ -148,7 +151,7 @@ export default function UpcomingEvents() {
                 <span className="relative z-10 self-end sm:self-auto text-ink transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">
                   <ArrowRight size={18} strokeWidth={2} />
                 </span>
-              </a>
+              </Link>
             );
           })}
         </div>
