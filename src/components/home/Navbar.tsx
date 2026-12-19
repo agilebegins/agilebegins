@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User } from "lucide-react";
+import { SiDiscord } from "react-icons/si";
 import Image from "next/image";
 import { apiFetch } from "@/lib/clientFetch";
 import { onAuthChanged } from "@/lib/authEvents";
@@ -139,9 +140,13 @@ export default function Navbar() {
             href="https://discord.gg/MBEkgk7Kp"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-brand-lime text-ink font-label-mono-bold text-xs px-5 py-2.5 rounded border-2 border-border-dark shadow-[4px_4px_0px_#000000] hover:bg-brand-blue hover:text-white hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000000] transition-all uppercase"
+            aria-label="Join our Discord community"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border-2 border-border-dark bg-brand-lime p-0 text-ink shadow-[4px_4px_0px_#000000] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:bg-brand-blue hover:text-white hover:shadow-[3px_3px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:h-auto lg:w-auto lg:gap-2 lg:px-5 lg:py-2.5"
           >
-            JOIN DISCORD
+            <SiDiscord size={18} />
+            <span className="hidden font-headline-ui-sm text-sm font-extrabold uppercase tracking-wide text-ink lg:inline">
+              Join Discord
+            </span>
           </a>
           {user ? (
             <div className="relative">

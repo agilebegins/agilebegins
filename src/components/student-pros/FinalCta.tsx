@@ -1,4 +1,5 @@
-import { ArrowRight, Calendar } from "lucide-react";
+import { Calendar } from "lucide-react";
+import { SiDiscord } from "react-icons/si";
 
 export default function FinalCta() {
   return (
@@ -26,8 +27,8 @@ export default function FinalCta() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>JOIN DISCORD COMMUNITY</span>
-            <ArrowRight size={18} strokeWidth={2} />
+            <SiDiscord size={18} />
+            <span>Discord</span>
           </a>
           <a
             className="inline-flex items-center justify-center gap-2 bg-surface-canvas text-ink font-label-mono-bold text-xs px-6 py-3.5 rounded border-2 border-border-dark shadow-[4px_4px_0px_#000000] hover:bg-surface-container-high transition-all uppercase"
