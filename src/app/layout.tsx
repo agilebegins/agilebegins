@@ -41,7 +41,7 @@ const newsreader = Newsreader({
 });
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "variable",
   adjustFontFallback: true,
   preload: true,
   display: "swap",

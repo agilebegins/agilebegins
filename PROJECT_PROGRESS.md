@@ -534,3 +534,15 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 - Added separate builder-profile fields and a server-derived `profileCompleted` status without changing Companion Mode's `profileComplete` onboarding.
 - Added authenticated builder-profile read/save APIs; verified campuses are checked against the local AISHE directory before saving.
 - Added the incomplete setup form, completed builder showcase with opt-in editing, GitHub identity/activity, and session-dismissible navbar reminder.
+
+## 66. Discord Branding (Icon + Font)
+
+- Replaced the "JOIN DISCORD" / "JOIN DISCORD COMMUNITY" button text with the official Discord logo icon (`SiDiscord` from `react-icons/si`) placed beside a "Discord" label in `src/components/home/Navbar.tsx` and `src/components/student-pros/FinalCta.tsx`.
+- Kept both links pointing to the existing Discord invite (`https://discord.gg/MBEkgk7Kp`); removed the arrow icon that was previously paired with the CTA text.
+- Applied the `font-label-mono-bold` (Space Mono) label font to the Discord name for brand-consistent typography.
+- Verified: `lint` (0 errors), `typecheck`, and production `build` all pass.
+
+## 67. Responsive Discord Navbar Button
+
+- Made the navbar Discord link icon-only below desktop sizes, with a square touch target and an accessible name.
+- Switched the desktop label to bold, dark Plus Jakarta Sans typography while preserving the existing invite link and hover styling.
