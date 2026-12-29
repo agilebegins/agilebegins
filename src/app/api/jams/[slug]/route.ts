@@ -8,8 +8,8 @@ export async function GET(
   { params }: RouteContext<"/api/jams/[slug]">
 ) {
   return run(async () => {
-    const { slug } = await params;
-    const jam = await jamService.findPublicBySlug(slug);
+    const { slug: identifier } = await params;
+    const jam = await jamService.findPublicByIdentifier(identifier);
     return ok({
       jam: {
         ...jam,

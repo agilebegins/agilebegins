@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "db:seed": "tsx src/data/seedWorkshops.ts",
     "db:index": "tsx src/scripts/seedIndexes.ts",
-    "db:admin": "tsx src/scripts/seedAdmin.ts"
+    "db:admin": "tsx src/scripts/seedAdmin.ts",
+    "db:migrate-jams": "tsx src/scripts/migrateJams.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

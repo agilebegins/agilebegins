@@ -569,3 +569,29 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 
 - Removed the top scrolling ticker and separate icon so the wordmark stands alone
 - Reduced public page top offsets to match the shorter fixed navbar
+
+## 71. Dynamic Jam Detail Experience
+
+- Added canonical Jam title/category fields plus dynamic tagline, audience badge, roadmap, takeaways, terminal preview, CTA, attendee count, and Discord-access content.
+- Added the idempotent `npm run db:migrate-jams` migration to convert legacy `heading`/`category` values and initialize the new fields; readers also tolerate legacy Jam records before migration.
+- Expanded the admin create/edit form with repeatable roadmap/takeaway inputs and terminal preview controls.
+- Rebuilt Jam detail pages around MongoDB IDs with legacy slug lookup preserved; added conditional roadmap, takeaway, and terminal sections with responsive neobrutalist styling.
+- Verified: Jam schema compatibility checks, project lint (0 errors; existing warnings remain), typecheck, and production build.
+
+## 72. Jam Slugs and Admin Readability
+
+- Switched public Jam links to title-only slugs and made create/edit regenerate the slug from the Jam title; ID lookups and existing stored slugs remain supported.
+- Refined admin navigation, registration dashboard and Jam form sizing with more balanced spacing, stronger labels, and subtle card elevation.
+- Added auto-dismissing floating success/error toasts for Jam create/update, attendance changes, and admin notifications.
+- Verified: lint (0 errors; existing warnings remain), typecheck, and diff formatting. Production build was not rerun in this pass.
+
+## 73. Softer Jam Detail Palette
+
+- Added a muted blue-lavender gradient and softer badge/card surfaces to the public Jam detail page.
+- Replaced blurred elevations with restrained 2px hard-edged black shadows.
+- Verified: Jam detail ESLint, project typecheck, and diff formatting.
+
+## 74. Sharp Jam Page Corners
+
+- Set Jam detail cards, badges, image, and registration callouts to a consistent 2px border radius.
+- Verified: targeted ESLint, project typecheck, and diff formatting.

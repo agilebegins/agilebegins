@@ -68,11 +68,17 @@ export default function AdminLayout(props: AdminLayoutProps) {
   const [workshopFilter, setWorkshopFilter] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div
+      className={`min-h-screen ${
+        section === "jams"
+          ? "bg-gradient-to-br from-[#eff3fb] via-[#fafbfe] to-[#f4f1fa]"
+          : "bg-surface"
+      }`}
+    >
       {sidebarOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-ink/40 md:hidden"
+          className="fixed inset-0 z-40 bg-ink/60 md:hidden"
           aria-label="Close navigation"
           onClick={() => setSidebarOpen(false)}
         />
@@ -84,16 +90,16 @@ export default function AdminLayout(props: AdminLayoutProps) {
         onClose={() => setSidebarOpen(false)}
       />
       <div className="min-h-screen min-w-0 md:pl-64">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-surface-canvas px-4 py-3 md:hidden">
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b-2 border-border-dark bg-brand-lime px-4 py-3 md:hidden">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open navigation"
-            className="rounded border border-border px-3 py-2 text-sm font-semibold text-ink"
+            className="rounded border-2 border-border-dark bg-white px-3 py-2 text-sm font-bold text-ink"
           >
             Menu
           </button>
-          <span className="font-label-mono-bold text-xs uppercase tracking-wide text-on-surface-variant">
+          <span className="font-label-mono-bold text-xs uppercase tracking-wide text-ink">
             Admin workspace
           </span>
         </header>

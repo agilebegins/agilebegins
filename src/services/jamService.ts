@@ -6,25 +6,40 @@ import type { JamDocument, JamView } from "@/models/jam";
 import type { JamInput } from "@/validators/jam";
 import type { UserDocument } from "@/models/user";
 
-function slugFor(heading: string, date: string | null): string {
-  const titleSlug = heading
+function slugFor(title: string): string {
+  const titleSlug = title
     .normalize("NFKD")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `${titleSlug || "jam"}-${date || "coming-soon"}`;
+  return titleSlug || "jam";
 }
 
 function toInput(input: JamInput) {
   return {
-    slug: slugFor(input.heading, input.date || null),
-    heading: input.heading,
+    slug: slugFor(input.title),
+    title: input.title,
+    categoryTag: input.categoryTag,
     description: input.description,
-    category: input.category,
+    tagline: input.tagline,
+    skillLevelBadge: input.skillLevelBadge || null,
+    roadmap: input.roadmap.map((step, index) => ({
+      ...step,
+      stepNumber: step.stepNumber || String(index + 1).padStart(2, "0"),
+    })),
+    takeaways: input.takeaways,
+    codeSnippet:
+      input.codeSnippet && input.codeSnippet.lines.length > 0
+        ? input.codeSnippet
+        : null,
+    attendeeCountText: input.attendeeCountText || null,
+    ctaText: input.ctaText || null,
+    ctaLink: input.ctaLink || null,
     imageUrl: input.imageUrl || null,
     date: input.date || null,
     time: input.time || null,
     venue: input.venue,
+    discordAccess: input.discordAccess,
     status: input.status,
   } as const;
 }
@@ -32,8 +47,8 @@ function toInput(input: JamInput) {
 export const jamService = {
   listPublic: () => jamRepository.listPublic(),
 
-  async findPublicBySlug(slug: string): Promise<JamDocument> {
-    const jam = await jamRepository.findBySlug(slug);
+  async findPublicByIdentifier(identifier: string): Promise<JamDocument> {
+    const jam = await jamRepository.findPublicByIdentifier(identifier);
     if (!jam) throw httpError.notFound("Jam not found.");
     return jam;
   },
@@ -50,7 +65,7 @@ export const jamService = {
       return serialize(jam);
     } catch (error) {
       if (error instanceof MongoServerError && error.code === 11000) {
-        throw httpError.conflict("A jam with this heading and date already exists.");
+        throw httpError.conflict("A jam with this name already exists.");
       }
       throw error;
     }
@@ -60,10 +75,10 @@ export const jamService = {
     try {
       const current = await jamRepository.findById(id);
       if (!current) throw httpError.notFound("Jam not found.");
-      await jamRepository.update(id, { ...toInput(input), slug: current.slug });
+      await jamRepository.update(id, toInput(input));
     } catch (error) {
       if (error instanceof MongoServerError && error.code === 11000) {
-        throw httpError.conflict("A jam with this heading and date already exists.");
+        throw httpError.conflict("A jam with this name already exists.");
       }
       throw error;
     }
