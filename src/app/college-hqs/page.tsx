@@ -25,7 +25,7 @@ export default async function CollegeHQsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen w-full bg-surface pt-[7.5rem]">
+      <main className="min-h-screen w-full bg-surface pt-24">
         <CampusHQExperience
           campus={campus}
           isAuthenticated={Boolean(user)}

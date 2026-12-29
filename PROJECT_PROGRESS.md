@@ -556,4 +556,16 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 - Added informational "More Coming to Campus HQs" cards for XP & Gamification, Leaderboards, Discord Integration, and Campus Challenges
 - Reordered sections so the Campus HQ roadmap precedes the final college discovery/search section; expanded the roadmap with concept previews and a discovery CTA
 - Made roadmap features explorable through selectable, clearly labeled concept mockups for XP, leaderboards, campus chat, and challenges
+- Reworked the roadmap into a normal vertical scroll sequence, pairing each feature description with its own compact concept preview
+- Alternated the feature description and concept preview sides on desktop while keeping their reading order stacked on mobile
 - Verified: targeted ESLint, project typecheck, and production build pass
+
+## 69. Navbar Logo Wordmark
+
+- Replaced the navbar's text wordmark with `public/logos/agilebegins-primary-mono.svg`, retaining the home link and separate icon
+- Increased the SVG's stroke weight and set its navbar height to 34px, about 10% larger than the previous 31px size
+
+## 70. Simplified Navbar Header
+
+- Removed the top scrolling ticker and separate icon so the wordmark stands alone
+- Reduced public page top offsets to match the shorter fixed navbar

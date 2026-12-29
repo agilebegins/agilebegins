@@ -56,7 +56,7 @@ export default async function JamDetailsPage({ params }: JamPageProps) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-surface px-gutter pb-space-3xl pt-32">
+      <main className="min-h-screen bg-surface px-gutter pb-space-3xl pt-[6.5rem]">
         <article className="mx-auto w-full max-w-4xl">
           <Link
             href="/jams-sessions#upcoming-sprints"

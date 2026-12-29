@@ -83,9 +83,7 @@ export default function CampusHQExperience({
   const [results, setResults] = useState<CollegeOption[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
   const profileHref = isAuthenticated ? "/profile" : "/login?next=%2Fprofile";
-  const activeFeature = upcomingFeatures[activeFeatureIndex];
 
   useEffect(() => {
     const search = query.trim();
@@ -239,214 +237,189 @@ export default function CampusHQExperience({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
-            <div
-              role="group"
-              className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1"
-              aria-label="Explore upcoming Campus HQ features"
-            >
+          <div className="space-y-5 sm:space-y-6">
             {upcomingFeatures.map(({ Icon, title, description, preview }, index) => (
-              <button
+              <article
                 key={title}
-                type="button"
-                aria-pressed={activeFeatureIndex === index}
-                aria-controls="campus-feature-preview"
-                onClick={() => setActiveFeatureIndex(index)}
-                className={`flex min-w-0 items-start gap-4 rounded border-2 border-border-dark p-4 text-left shadow-[3px_3px_0px_#000000] transition-colors sm:p-5 ${
-                  activeFeatureIndex === index
-                    ? "bg-brand-lime"
-                    : "bg-surface-canvas hover:bg-brand-lime/50"
+                className={`rounded border-2 border-border-dark p-5 shadow-[4px_4px_0px_#000000] sm:p-7 ${
+                  index % 2 === 0
+                    ? "bg-surface-canvas"
+                    : "bg-brand-lime/10"
                 }`}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded border-2 border-border-dark bg-surface-canvas text-ink">
-                  <Icon size={21} strokeWidth={2} aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-label-mono-sm text-[10px] text-on-surface-variant">
-                      0{index + 1}
-                    </span>
-                    <span className="font-headline-ui-sm text-base font-bold text-ink">
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">
+                  <div className={index % 2 === 0 ? "" : "lg:order-2"}>
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded border-2 border-border-dark bg-brand-lime text-ink shadow-[2px_2px_0px_#000000]">
+                        <Icon size={22} strokeWidth={2} aria-hidden="true" />
+                      </span>
+                      <span className="font-label-mono-bold text-xs uppercase tracking-widest text-brand-blue">
+                        Campus feature · 0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-headline-ui-lg text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
                       {title}
-                    </span>
-                  </span>
-                  <span className="mt-1.5 block text-xs leading-relaxed text-on-surface-variant sm:text-sm">
-                    {description}
-                  </span>
-                  <span className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-brand-blue/30 bg-brand-blue-light px-2 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide text-brand-blue">
-                      Coming soon
-                    </span>
-                    <span className="text-[11px] font-semibold text-on-surface-variant">
-                      {preview}
-                    </span>
-                  </span>
-                </span>
-              </button>
-            ))}
-            </div>
+                    </h3>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                      {description}
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <span className="rounded border border-brand-blue/30 bg-brand-blue-light px-2.5 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide text-brand-blue">
+                        Coming soon
+                      </span>
+                      <span className="text-xs font-semibold text-on-surface-variant">
+                        {preview}
+                      </span>
+                    </div>
+                  </div>
 
-            <div
-              id="campus-feature-preview"
-              aria-live="polite"
-              className="flex min-h-full flex-col rounded border-2 border-border-dark bg-ink p-5 text-white shadow-[5px_5px_0px_#000000] sm:p-7"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-brand-lime">
-                    Campus HQ · Feature lab
-                  </p>
-                  <h3 className="mt-2 font-headline-ui-sm text-xl font-extrabold sm:text-2xl">
-                    {activeFeature.title}
-                  </h3>
+                  <div
+                    aria-label={`Concept preview: ${title}`}
+                    className={`rounded border-2 border-border-dark bg-surface-canvas p-4 text-ink shadow-[3px_3px_0px_#000000] sm:p-5 ${
+                      index % 2 === 0 ? "" : "lg:order-1"
+                    }`}
+                  >
+                    <div className="mb-4 flex items-center justify-between gap-3 border-b border-border-dark/15 pb-3">
+                      <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
+                        Campus HQ · Concept preview
+                      </p>
+                      <span className="shrink-0 rounded border border-border-dark/20 px-2 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide text-on-surface-variant">
+                        Not live yet
+                      </span>
+                    </div>
+
+                    {index === 0 ? (
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
+                              Your campus XP
+                            </p>
+                            <p className="mt-1 font-headline-ui-sm text-3xl font-extrabold">
+                              420 <span className="text-sm font-bold">XP</span>
+                            </p>
+                          </div>
+                          <span className="rounded border-2 border-border-dark bg-brand-lime px-2.5 py-1 font-label-mono-bold text-[10px] uppercase">
+                            Level 03
+                          </span>
+                        </div>
+                        <div className="mt-4 h-3 overflow-hidden rounded-full border border-border-dark bg-surface-container-low">
+                          <div className="h-full w-2/3 bg-brand-blue" />
+                        </div>
+                        <p className="mt-1.5 text-right text-[10px] font-semibold text-on-surface-variant">
+                          80 XP to your next level
+                        </p>
+                        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                          {[
+                            ["Shared a project update", "+20 XP"],
+                            ["Helped a campus builder", "+35 XP"],
+                          ].map(([activity, points]) => (
+                            <div
+                              key={activity}
+                              className="flex items-center justify-between gap-2 rounded border border-border-dark/15 bg-surface-container-low px-3 py-2.5"
+                            >
+                              <span className="text-xs font-semibold">{activity}</span>
+                              <span className="shrink-0 font-label-mono-bold text-[10px] text-brand-blue">
+                                {points}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : index === 1 ? (
+                      <div>
+                        <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
+                          This week · Your campus board
+                        </p>
+                        <div className="mt-3 space-y-2">
+                          {[
+                            ["01", "Team Pixel", "890 XP"],
+                            ["02", "You", "760 XP"],
+                            ["03", "Team Forge", "625 XP"],
+                          ].map(([rank, name, points]) => (
+                            <div
+                              key={rank}
+                              className={`flex items-center gap-3 rounded border px-3 py-2.5 ${
+                                name === "You"
+                                  ? "border-border-dark bg-brand-lime"
+                                  : "border-border-dark/15 bg-surface-container-low"
+                              }`}
+                            >
+                              <span className="font-label-mono-bold text-xs text-brand-blue">
+                                {rank}
+                              </span>
+                              <span className="flex-1 text-sm font-bold">{name}</span>
+                              <span className="font-label-mono-sm text-[10px] text-on-surface-variant">
+                                {points}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : index === 2 ? (
+                      <div>
+                        <div className="flex items-center justify-between pb-3">
+                          <div>
+                            <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
+                              Campus chat
+                            </p>
+                            <p className="mt-1 text-sm font-bold"># project-builders</p>
+                          </div>
+                          <MessageCircle size={20} aria-hidden="true" />
+                        </div>
+                        <div className="space-y-3">
+                          <div className="max-w-[90%] rounded border border-border-dark/15 bg-surface-container-low px-3 py-2.5">
+                            <p className="text-[10px] font-bold text-brand-blue">Mira · 10:24</p>
+                            <p className="mt-1 text-xs leading-relaxed">
+                              Anyone up for building a campus events app this weekend?
+                            </p>
+                          </div>
+                          <div className="ml-auto max-w-[90%] rounded border-2 border-border-dark bg-brand-lime px-3 py-2.5">
+                            <p className="text-[10px] font-bold">You · 10:26</p>
+                            <p className="mt-1 text-xs leading-relaxed">
+                              I&apos;m in! I can take on the design.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="rounded border-2 border-border-dark bg-brand-lime px-2.5 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide">
+                            Campus challenge
+                          </span>
+                          <span className="font-label-mono-bold text-[10px] text-on-surface-variant">
+                            OPEN BRIEF
+                          </span>
+                        </div>
+                        <h4 className="mt-4 max-w-md font-headline-ui-sm text-xl font-extrabold leading-snug">
+                          Make campus life a little easier.
+                        </h4>
+                        <p className="mt-2 max-w-md text-xs leading-relaxed text-on-surface-variant">
+                          Pair up, pick one everyday campus problem, and prototype a
+                          solution together.
+                        </p>
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-dark/15 pt-3">
+                          <div className="flex -space-x-2" aria-label="Example builder team">
+                            {["A", "M", "R"].map((initial) => (
+                              <span
+                                key={initial}
+                                className="flex size-8 items-center justify-center rounded-full border-2 border-surface-canvas bg-brand-blue font-label-mono-bold text-[10px] text-white"
+                              >
+                                {initial}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="font-label-mono-bold text-[10px] uppercase tracking-wide text-brand-blue">
+                            Find a crew · Make a thing
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <span className="shrink-0 rounded border border-white/30 px-2.5 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide text-white/80">
-                  Concept only
-                </span>
-              </div>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
-                A glimpse of how campus life could look when these tools arrive.
-              </p>
-
-              <div className="mt-6 flex-1 rounded border-2 border-white/20 bg-surface-canvas p-4 text-ink sm:p-5">
-                {activeFeatureIndex === 0 ? (
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
-                          Your campus XP
-                        </p>
-                        <p className="mt-1 font-headline-ui-sm text-3xl font-extrabold">
-                          420 <span className="text-sm font-bold">XP</span>
-                        </p>
-                      </div>
-                      <span className="rounded border-2 border-border-dark bg-brand-lime px-2.5 py-1 font-label-mono-bold text-[10px] uppercase">
-                        Level 03
-                      </span>
-                    </div>
-                    <div className="mt-4 h-3 overflow-hidden rounded-full border border-border-dark bg-surface-container-low">
-                      <div className="h-full w-2/3 bg-brand-blue" />
-                    </div>
-                    <p className="mt-1.5 text-right text-[10px] font-semibold text-on-surface-variant">
-                      80 XP to your next level
-                    </p>
-                    <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                      {[
-                        ["Shared a project update", "+20 XP"],
-                        ["Helped a campus builder", "+35 XP"],
-                      ].map(([activity, points]) => (
-                        <div
-                          key={activity}
-                          className="flex items-center justify-between gap-2 rounded border border-border-dark/15 bg-surface-container-low px-3 py-2.5"
-                        >
-                          <span className="text-xs font-semibold">{activity}</span>
-                          <span className="shrink-0 font-label-mono-bold text-[10px] text-brand-blue">
-                            {points}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : activeFeatureIndex === 1 ? (
-                  <div>
-                    <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
-                      This week · Your campus board
-                    </p>
-                    <div className="mt-4 space-y-2">
-                      {[
-                        ["01", "Team Pixel", "890 XP"],
-                        ["02", "You", "760 XP"],
-                        ["03", "Team Forge", "625 XP"],
-                      ].map(([rank, name, points]) => (
-                        <div
-                          key={rank}
-                          className={`flex items-center gap-3 rounded border px-3 py-3 ${
-                            name === "You"
-                              ? "border-border-dark bg-brand-lime"
-                              : "border-border-dark/15 bg-surface-container-low"
-                          }`}
-                        >
-                          <span className="font-label-mono-bold text-xs text-brand-blue">
-                            {rank}
-                          </span>
-                          <span className="flex-1 text-sm font-bold">{name}</span>
-                          <span className="font-label-mono-sm text-[10px] text-on-surface-variant">
-                            {points}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="mt-3 text-[10px] leading-relaxed text-on-surface-variant">
-                      A playful snapshot celebrating collaboration and progress.
-                    </p>
-                  </div>
-                ) : activeFeatureIndex === 2 ? (
-                  <div>
-                    <div className="flex items-center justify-between border-b border-border-dark/15 pb-3">
-                      <div>
-                        <p className="font-label-mono-bold text-[10px] uppercase tracking-widest text-on-surface-variant">
-                          Campus chat
-                        </p>
-                        <p className="mt-1 text-sm font-bold"># project-builders</p>
-                      </div>
-                      <MessageCircle size={20} aria-hidden="true" />
-                    </div>
-                    <div className="mt-4 space-y-3">
-                      <div className="max-w-[90%] rounded border border-border-dark/15 bg-surface-container-low px-3 py-2.5">
-                        <p className="text-[10px] font-bold text-brand-blue">Mira · 10:24</p>
-                        <p className="mt-1 text-xs leading-relaxed">
-                          Anyone up for building a campus events app this weekend?
-                        </p>
-                      </div>
-                      <div className="ml-auto max-w-[90%] rounded border-2 border-border-dark bg-brand-lime px-3 py-2.5">
-                        <p className="text-[10px] font-bold">You · 10:26</p>
-                        <p className="mt-1 text-xs leading-relaxed">
-                          I&apos;m in! I can take on the design.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="rounded border-2 border-border-dark bg-brand-lime px-2.5 py-1 font-label-mono-bold text-[9px] uppercase tracking-wide">
-                        Campus challenge
-                      </span>
-                      <span className="font-label-mono-bold text-[10px] text-on-surface-variant">
-                        OPEN BRIEF
-                      </span>
-                    </div>
-                    <h4 className="mt-5 max-w-md font-headline-ui-sm text-xl font-extrabold leading-snug">
-                      Make campus life a little easier.
-                    </h4>
-                    <p className="mt-2 max-w-md text-xs leading-relaxed text-on-surface-variant">
-                      Pair up, pick one everyday campus problem, and prototype a
-                      solution together.
-                    </p>
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-dark/15 pt-4">
-                      <div className="flex -space-x-2" aria-label="Example builder team">
-                        {["A", "M", "R"].map((initial) => (
-                          <span
-                            key={initial}
-                            className="flex size-8 items-center justify-center rounded-full border-2 border-surface-canvas bg-brand-blue font-label-mono-bold text-[10px] text-white"
-                          >
-                            {initial}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="font-label-mono-bold text-[10px] uppercase tracking-wide text-brand-blue">
-                        Find a crew · Make a thing
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <p className="mt-4 text-xs leading-relaxed text-white/70">
-                Ideas in progress, shaped by the community. Explore the concepts
-                above—your campus is where they start.
-              </p>
-            </div>
+              </article>
+            ))}
           </div>
 
           <div className="mt-space-xl flex flex-col gap-4 rounded border-2 border-border-dark bg-surface-canvas p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
