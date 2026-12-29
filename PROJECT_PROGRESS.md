@@ -460,6 +460,7 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 ## 55. Navbar Login Link
 
 - `src/components/home/Navbar.tsx`: linked the existing account icon to `/login`; the link shows a "Log in" label on small screens and larger while retaining an accessible name on compact screens
+
 - Verified: auth pages return HTTP 200; malformed login, signup, password-reset, and email-verification requests return HTTP 400; targeted lint and project typecheck pass. Successful account flows were not tested with credentials or external auth/email services.
 
 ## 56. Auth Return Paths and Profile Page
@@ -546,3 +547,13 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 
 - Made the navbar Discord link icon-only below desktop sizes, with a square touch target and an accessible name.
 - Switched the desktop label to bold, dark Plus Jakarta Sans typography while preserving the existing invite link and hover styling.
+
+## 68. Campus HQs Page Update
+
+- Replaced the static leaderboard, podium, and registration promo with a campus-focused page: hero, saved builder-profile campus, college directory search, and roadmap feature cards
+- Reused `GET /api/colleges` for directory search and the existing user profile fields for the saved campus; clearly indicate that HQ membership and member counts are not tracked by the current backend
+- Added responsive loading, empty, and search-error states; no join/create APIs or backend behavior were added
+- Added informational "More Coming to Campus HQs" cards for XP & Gamification, Leaderboards, Discord Integration, and Campus Challenges
+- Reordered sections so the Campus HQ roadmap precedes the final college discovery/search section; expanded the roadmap with concept previews and a discovery CTA
+- Made roadmap features explorable through selectable, clearly labeled concept mockups for XP, leaderboards, campus chat, and challenges
+- Verified: targeted ESLint, project typecheck, and production build pass
