@@ -41,7 +41,7 @@ const events: JamEvent[] = [
   {
     date: "002 • COMING SOON",
     icon: "git",
-    title: "Git & GitHub for Students",
+    title: "FIRST COMMIT - Git & GitHub for Students",
     badge: "UPCOMING",
     variant: "blue",
   },

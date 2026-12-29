@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 type PaymentStatus = "pending" | "verified" | "rejected";
 
@@ -104,6 +104,15 @@ export default function AdminDashboard(props: AdminDashboardProps) {
     kind: "success" | "error";
   } | null>(null);
 
+  useEffect(() => {
+    if (!statusMessage && !error) return;
+    const timeout = window.setTimeout(() => {
+      setStatusMessage(null);
+      setError(null);
+    }, 4500);
+    return () => window.clearTimeout(timeout);
+  }, [error, statusMessage]);
+
   const fetchRegistrations = useCallback(
     async (
       pageNum: number,
@@ -149,6 +158,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
   const handleAction = useCallback(
     async (id: string, action: "verify" | "reject" | "send-confirmation") => {
       setError(null);
+      setStatusMessage(null);
       try {
         await apiJson(`/api/admin/${action}`, {
           method: "POST",
@@ -177,6 +187,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
   const handleAttendance = useCallback(
     async (id: string, current: boolean) => {
       setError(null);
+      setStatusMessage(null);
       try {
         await apiJson("/api/admin/attendance", {
           method: "POST",
@@ -213,6 +224,9 @@ export default function AdminDashboard(props: AdminDashboardProps) {
   }, [workshopFilter, statusFilter, search]);
 
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const toast = error
+    ? { text: error, kind: "error" as const }
+    : statusMessage;
 
   const statusBadge = (status: PaymentStatus): ReactNode => (
     <span
@@ -223,13 +237,45 @@ export default function AdminDashboard(props: AdminDashboardProps) {
   );
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+    <main className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
+      {toast && (
+        <div className="fixed right-4 top-4 z-[80] w-[calc(100vw-2rem)] max-w-sm">
+          <div
+            role={toast.kind === "error" ? "alert" : "status"}
+            className={`flex items-start gap-3 rounded border-2 border-border-dark bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.14)] ${
+              toast.kind === "success" ? "border-l-8 border-l-brand-lime" : "border-l-8 border-l-red-500"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-border-dark font-bold ${
+                toast.kind === "success" ? "bg-brand-lime text-ink" : "bg-red-100 text-red-900"
+              }`}
+            >
+              {toast.kind === "success" ? "✓" : "!"}
+            </span>
+            <p className="min-w-0 flex-1 text-sm leading-5 text-ink">{toast.text}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setStatusMessage(null);
+                setError(null);
+              }}
+              aria-label="Dismiss notification"
+              className="rounded px-1 font-bold text-ink/70 hover:bg-surface-container"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+      <div className="mb-6 flex flex-col justify-between gap-4 rounded border-2 border-border-dark bg-surface-canvas p-4 shadow-sm lg:flex-row lg:items-end sm:p-5">
         <div>
-          <h1 className="font-display-hero text-2xl uppercase tracking-wide text-ink">
-            Admin Dashboard
+          <p className="mb-1 font-label-mono-bold text-[11px] uppercase tracking-[0.16em] text-brand-blue">Admin workspace / Registrations</p>
+          <h1 className="font-display-hero text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+            Registrations
           </h1>
-          <p className="mt-1 text-sm text-on-surface-variant">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/75">
             Manage workshop registrations, verify payments, and export attendance.
           </p>
         </div>
@@ -237,34 +283,15 @@ export default function AdminDashboard(props: AdminDashboardProps) {
           <button
             onClick={handleDownloadCsv}
             disabled={loading || total === 0}
-            className="flex items-center gap-2 rounded border-2 border-border-dark bg-brand-lime px-3.5 py-2 text-sm font-label-mono-bold uppercase tracking-wide text-ink shadow-sm transition hover:bg-brand-blue hover:text-surface-canvas disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 text-xs font-label-mono-bold uppercase tracking-wide text-ink shadow-sm transition hover:bg-brand-blue hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             Export CSV
           </button>
         </div>
       </div>
 
-      {statusMessage && (
-        <div
-          className={`mb-4 rounded border px-4 py-3 text-sm ${
-            statusMessage.kind === "success"
-              ? "border-brand-blue/30 bg-brand-blue-light text-brand-blue"
-              : "border-border-dark bg-surface-container text-ink"
-          }`}
-          role="alert"
-        >
-          {statusMessage.text}
-        </div>
-      )}
-
-      {error && (
-        <div className="mb-4 rounded border-2 border-border-dark bg-surface-container px-4 py-3 text-sm text-ink" role="alert">
-          {error}
-        </div>
-      )}
-
       {/* Stats cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total" value={counts.total} />
         <StatCard label="Pending" value={counts.pending} variant="pending" />
         <StatCard label="Verified" value={counts.verified} variant="verified" />
@@ -272,9 +299,9 @@ export default function AdminDashboard(props: AdminDashboardProps) {
       </div>
 
       {/* Filters */}
-      <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-3 rounded border-2 border-border-dark bg-surface-canvas p-4 shadow-sm">
+      <div className="mb-4 flex flex-col gap-3 rounded border-2 border-border-dark bg-surface-canvas p-4 shadow-sm sm:flex-row sm:items-end">
         <div className="relative w-full sm:w-64">
-          <label className="block text-xs font-label-mono-bold uppercase tracking-wider text-on-surface-variant mb-1">
+          <label className="mb-1.5 block text-xs font-label-mono-bold uppercase tracking-wider text-ink">
             Workshop
           </label>
           <select
@@ -285,7 +312,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
               props.onWorkshopFilterChange?.(val);
               void fetchRegistrations(1, pageSize, val, statusFilter, search);
             }}
-            className="block w-full rounded border border-border-dark bg-surface-canvas px-3 py-2 text-sm text-ink outline-none focus:border-brand-blue"
+            className="block w-full rounded border-2 border-border-dark bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
           >
             <option value="">All workshops</option>
             {props.workshops.map((w) => (
@@ -296,7 +323,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
           </select>
         </div>
         <div className="relative w-full sm:w-48">
-          <label className="block text-xs font-label-mono-bold uppercase tracking-wider text-on-surface-variant mb-1">
+          <label className="mb-1.5 block text-xs font-label-mono-bold uppercase tracking-wider text-ink">
             Status
           </label>
           <select
@@ -307,7 +334,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
               setPage(1);
               void fetchRegistrations(1, pageSize, workshopFilter, val, search);
             }}
-            className="block w-full rounded border border-border-dark bg-surface-canvas px-3 py-2 text-sm text-ink outline-none focus:border-brand-blue"
+            className="block w-full rounded border-2 border-border-dark bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
           >
             <option value="">All statuses</option>
             <option value="pending">Pending</option>
@@ -316,7 +343,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
           </select>
         </div>
         <div className="relative w-full">
-          <label className="block text-xs font-label-mono-bold uppercase tracking-wider text-on-surface-variant mb-1">
+          <label className="mb-1.5 block text-xs font-label-mono-bold uppercase tracking-wider text-ink">
             Search
           </label>
           <input
@@ -329,7 +356,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
               setPage(1);
               void fetchRegistrations(1, pageSize, workshopFilter, statusFilter, val);
             }}
-            className="block w-full rounded border border-border-dark bg-surface-canvas px-3 py-2 text-sm text-ink outline-none focus:border-brand-blue"
+            className="block w-full rounded border-2 border-border-dark bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
           />
         </div>
         <button
@@ -340,7 +367,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
             setPage(1);
             void fetchRegistrations(1, pageSize, null, null, "");
           }}
-          className="rounded border-2 border-border-dark bg-brand-lime px-3.5 py-2 text-sm font-label-mono-bold uppercase tracking-wide text-ink shadow-sm transition hover:bg-brand-blue hover:text-surface-canvas"
+          className="rounded border-2 border-border-dark bg-brand-lime px-4 py-2.5 text-xs font-label-mono-bold uppercase tracking-wide text-ink shadow-sm transition hover:bg-brand-blue hover:text-white"
         >
           Reset
         </button>
@@ -350,7 +377,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
       <div className="overflow-x-auto rounded border-2 border-border-dark bg-surface-canvas shadow-sm">
         <table className="w-full min-w-[900px] border-collapse text-left">
           <thead>
-            <tr className="bg-surface-canvas text-xs font-label-mono-bold uppercase tracking-wide text-on-surface-variant border-b border-border-dark">
+            <tr className="border-b-2 border-border-dark bg-ink text-xs font-label-mono-bold uppercase tracking-wide text-white">
               <th className="px-4 py-3">Student</th>
               <th className="px-4 py-3">Workshop</th>
               <th className="px-4 py-3">Status</th>
@@ -369,38 +396,38 @@ export default function AdminDashboard(props: AdminDashboardProps) {
               items.map((row) => (
                 <tr
                   key={row._id}
-                  className="border-b border-border last:border-0 hover:bg-surface-container-low"
+                  className="border-b border-border-dark/20 last:border-0 hover:bg-brand-lime/20"
                 >
-                  <td className="px-4 py-3">
-                    <div className="font-medium text-ink">{row.name}</div>
-                    <div className="text-xs text-on-surface-variant">{row.email}</div>
+                  <td className="px-4 py-3.5">
+                    <div className="font-bold text-ink">{row.name}</div>
+                    <div className="mt-1 text-sm text-ink/75">{row.email}</div>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="text-sm text-ink">{row.workshopTitle}</div>
-                    <div className="text-xs text-on-surface-variant">
+                  <td className="px-4 py-3.5">
+                    <div className="text-sm font-semibold text-ink">{row.workshopTitle}</div>
+                    <div className="mt-1 text-sm text-ink/75">
                       {row.phone}
                     </div>
                   </td>
-                  <td className="px-4 py-3">{statusBadge(row.paymentStatus)}</td>
-                  <td className="px-4 py-3">
-                    <div className="text-sm text-ink">{row.college}, {row.branch}</div>
-                    <div className="text-xs text-on-surface-variant">
+                  <td className="px-4 py-3.5">{statusBadge(row.paymentStatus)}</td>
+                  <td className="px-4 py-3.5">
+                    <div className="text-sm font-medium text-ink">{row.college}, {row.branch}</div>
+                    <div className="mt-1 text-sm text-ink/75">
                       {row.year} • {row.transactionId ?? "No txn id"}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <div className="flex flex-col gap-1.5 items-end">
                       {row.paymentStatus === "pending" ? (
                         <>
                           <button
                             onClick={() => handleAction(row._id, "verify")}
-                            className="w-full rounded border-2 border-brand-blue/30 bg-brand-blue-light px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-blue hover:bg-brand-blue/10"
+                            className="w-full rounded border-2 border-border-dark bg-brand-lime px-2.5 py-2 text-xs font-bold uppercase tracking-wide text-ink hover:bg-brand-lime-hover"
                           >
                             Verify
                           </button>
                           <button
                             onClick={() => handleAction(row._id, "reject")}
-                            className="w-full rounded border-2 border-border bg-surface-container px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-on-surface-variant hover:bg-surface-container-high"
+                            className="w-full rounded border-2 border-border-dark bg-white px-2.5 py-2 text-xs font-bold uppercase tracking-wide text-ink hover:bg-surface-container-high"
                           >
                             Reject
                           </button>
@@ -409,7 +436,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
                         <>
                           <button
                             onClick={() => handleAction(row._id, "send-confirmation")}
-                            className="w-full rounded border-2 border-brand-blue/30 bg-brand-lime px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink hover:bg-brand-lime-hover"
+                            className="w-full rounded border-2 border-border-dark bg-brand-lime px-2.5 py-2 text-xs font-bold uppercase tracking-wide text-ink hover:bg-brand-lime-hover"
                           >
                             {row.confirmationMailSent ? "Resend Email" : "Send Email"}
                           </button>
@@ -417,7 +444,7 @@ export default function AdminDashboard(props: AdminDashboardProps) {
                       )}
                       <button
                         onClick={() => handleAttendance(row._id, row.attendance)}
-                        className="w-full rounded border-2 border-border-dark bg-surface-canvas px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink shadow-sm hover:bg-brand-lime/20"
+                        className="w-full rounded border-2 border-border-dark bg-white px-2.5 py-2 text-xs font-bold uppercase tracking-wide text-ink shadow-sm hover:bg-brand-lime/20"
                       >
                         {row.attendance ? "Mark Absent" : "Mark Attended"}
                       </button>
@@ -502,8 +529,8 @@ function StatCard({
   const v = style[variant ?? "verified"];
   return (
     <div className="rounded border-2 border-border-dark bg-surface-canvas p-4 shadow-sm">
-      <div className="text-xs font-label-mono-bold uppercase tracking-wide text-on-surface-variant">{label}</div>
-      <div className={`mt-1 text-2xl font-bold ${v}`}>{value.toLocaleString()}</div>
+      <div className="text-xs font-label-mono-bold uppercase tracking-[0.16em] text-ink/75">{label}</div>
+      <div className={`mt-1.5 font-display-hero text-2xl ${v}`}>{value.toLocaleString()}</div>
     </div>
   );
 }

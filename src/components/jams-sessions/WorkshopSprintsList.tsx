@@ -49,11 +49,11 @@ export default function WorkshopSprintsList({ jams }: { jams: JamView[] }) {
                   : "COMING SOON"}
               </span>
               <span className="font-headline-ui-sm text-base font-bold text-ink sm:text-lg md:col-span-6">
-                {jam.heading}
+                {jam.title}
               </span>
               <span className="flex items-center md:col-span-2">
                 <span className="rounded-sm border-2 border-border-dark bg-surface-canvas px-2.5 py-1 font-label-mono-bold text-[11px] uppercase text-ink">
-                  {jam.category}
+                  {jam.categoryTag}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1 font-label-mono-bold text-xs uppercase text-ink transition-transform group-hover:translate-x-1 md:col-span-2 md:justify-end">

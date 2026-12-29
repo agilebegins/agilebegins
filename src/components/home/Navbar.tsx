@@ -18,9 +18,6 @@ const navLinks = [
   { label: "Student Pros", href: "/student-pros" },
 ];
 
-const tickerText =
-  "✦ BY STUDENTS, FOR STUDENTS ✦ ZERO SYLLABUS • PURE HUSTLE ✦ PROS AT WORK ✦ OGS IN CHARGE ✦ PEER JAMS & CAMPUS HQS ✦ BUILD IN PUBLIC ✦ SHIP REAL DROPS ✦";
-
 export default function Navbar() {
   const pathname = usePathname();
   const [user, setUser] = useState<{
@@ -81,43 +78,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-xl border-b-2 border-border-dark">
-            <div className="w-full overflow-hidden bg-ink text-white/80 border-b-2 border-border-dark py-1 flex items-center select-none group">
-        <div className="flex w-max animate-marquee [animation-duration:45s] group-hover:[animation-play-state:paused]">
-          <div className="flex shrink-0 items-center gap-6 pr-6 whitespace-nowrap font-label-mono-sm text-[11px] tracking-widest">
-            <span>{tickerText}</span>
-            <span>{tickerText}</span>
-          </div>
-          <div
-            aria-hidden="true"
-            className="flex shrink-0 items-center gap-6 pr-6 whitespace-nowrap font-label-mono-sm text-[11px] tracking-widest"
-          >
-            <span>{tickerText}</span>
-            <span>{tickerText}</span>
-          </div>
-        </div>
-      </div>
-
       <div className="h-20 w-full px-gutter flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2.5 group" aria-label="AgileBegins home">
-              <Image
-                src="/logos/main-icon.png"
-                alt="AgileBegins"
-                width={32}
-                height={32}
-                className="h-8 w-8"
-              />
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display-hero text-2xl tracking-wide text-ink uppercase leading-none">
-                  AGILEBEGINS
-                </span>
-                
-              </div>
-              {/* <span className="font-label-mono-sm text-[10px] text-on-surface-variant tracking-wider uppercase">
-                ARCHITECTING OPEN Source CULTURE
-              </span> */}
-            </div>
+          <Link href="/" className="flex items-center group" aria-label="AgileBegins home">
+            <Image
+              src="/logos/agilebegins-primary-mono.svg"
+              alt="AgileBegins"
+              width={144}
+              height={41}
+              className="h-[34px] w-auto"
+            />
           </Link>
         </div>
         <nav className="hidden lg:flex items-center gap-space-sm">

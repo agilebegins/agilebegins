@@ -49,7 +49,7 @@ export default function WorkshopsHero({ featuredJam }: { featuredJam?: JamView }
           {featuredJam ? (
             <Link
               href={`/jams/${featuredJam.slug}`}
-              aria-label={`View ${featuredJam.heading}`}
+              aria-label={`View ${featuredJam.title}`}
               className="absolute -right-6 top-6 z-20 hidden w-64 rotate-[8deg] rounded border-2 border-border-dark bg-surface-canvas p-4 text-left shadow-[4px_4px_0px_#000000] xl:block"
             >
               <div className="mb-2 flex items-center justify-between border-b-2 border-border-dark pb-2">
@@ -59,14 +59,14 @@ export default function WorkshopsHero({ featuredJam }: { featuredJam?: JamView }
                 <Zap size={16} strokeWidth={2} className="text-ink" />
               </div>
               <p className="font-headline-ui-sm text-sm font-bold leading-tight text-ink">
-                {featuredJam.heading}
+                {featuredJam.title}
               </p>
               <p className="mt-1 font-label-mono-sm text-[11px] text-on-surface-variant">
                 {featuredDate ?? "COMING SOON"} · {featuredJam.venue}
               </p>
               <div className="mt-3 flex items-center justify-between gap-2">
                 <span className="inline-block rounded border border-border-dark bg-brand-lime px-2 py-0.5 font-label-mono-bold text-[10px] uppercase text-ink">
-                  {featuredJam.category}
+                  {featuredJam.categoryTag}
                 </span>
                 <span className="font-label-mono-bold text-[10px] uppercase text-ink underline">
                   Details →
@@ -131,14 +131,14 @@ export default function WorkshopsHero({ featuredJam }: { featuredJam?: JamView }
               <Zap size={16} strokeWidth={2} className="text-ink" />
             </div>
             <p className="font-headline-ui-sm text-sm font-bold leading-tight text-ink">
-              {featuredJam.heading}
+              {featuredJam.title}
             </p>
             <p className="mt-1 font-label-mono-sm text-[11px] text-on-surface-variant">
               {featuredDate ?? "COMING SOON"} · {featuredJam.venue}
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="inline-block rounded border border-border-dark bg-brand-lime px-2 py-0.5 font-label-mono-bold text-[10px] uppercase text-ink">
-                {featuredJam.category}
+                {featuredJam.categoryTag}
               </span>
               <span className="font-label-mono-bold text-[10px] uppercase text-ink underline">
                 Details →

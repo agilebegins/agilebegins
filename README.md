@@ -18,6 +18,7 @@ cp .env.example .env   # then fill in your values
 npm run db:index        # create indexes
 npm run db:seed         # seed Workshop 001 (only when empty)
 npm run db:admin        # create/update the admin account
+npm run db:migrate-jams # migrate legacy Jam fields and initialize detail content
 npm run dev             # http://localhost:3000
 ```
 
@@ -44,6 +45,7 @@ notice is replaced by the real detail.
 | `npm run db:seed` | Seed Workshop 001 into MongoDB (idempotent)    |
 | `npm run db:index`| Create all database indexes                    |
 | `npm run db:admin`| Upsert the admin account from `ADMIN_*` env    |
+| `npm run db:migrate-jams` | Migrate existing Jam records to the detail-page schema |
 
 ## Architecture
 

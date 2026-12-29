@@ -460,6 +460,7 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 ## 55. Navbar Login Link
 
 - `src/components/home/Navbar.tsx`: linked the existing account icon to `/login`; the link shows a "Log in" label on small screens and larger while retaining an accessible name on compact screens
+
 - Verified: auth pages return HTTP 200; malformed login, signup, password-reset, and email-verification requests return HTTP 400; targeted lint and project typecheck pass. Successful account flows were not tested with credentials or external auth/email services.
 
 ## 56. Auth Return Paths and Profile Page
@@ -546,3 +547,51 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 
 - Made the navbar Discord link icon-only below desktop sizes, with a square touch target and an accessible name.
 - Switched the desktop label to bold, dark Plus Jakarta Sans typography while preserving the existing invite link and hover styling.
+
+## 68. Campus HQs Page Update
+
+- Replaced the static leaderboard, podium, and registration promo with a campus-focused page: hero, saved builder-profile campus, college directory search, and roadmap feature cards
+- Reused `GET /api/colleges` for directory search and the existing user profile fields for the saved campus; clearly indicate that HQ membership and member counts are not tracked by the current backend
+- Added responsive loading, empty, and search-error states; no join/create APIs or backend behavior were added
+- Added informational "More Coming to Campus HQs" cards for XP & Gamification, Leaderboards, Discord Integration, and Campus Challenges
+- Reordered sections so the Campus HQ roadmap precedes the final college discovery/search section; expanded the roadmap with concept previews and a discovery CTA
+- Made roadmap features explorable through selectable, clearly labeled concept mockups for XP, leaderboards, campus chat, and challenges
+- Reworked the roadmap into a normal vertical scroll sequence, pairing each feature description with its own compact concept preview
+- Alternated the feature description and concept preview sides on desktop while keeping their reading order stacked on mobile
+- Verified: targeted ESLint, project typecheck, and production build pass
+
+## 69. Navbar Logo Wordmark
+
+- Replaced the navbar's text wordmark with `public/logos/agilebegins-primary-mono.svg`, retaining the home link and separate icon
+- Increased the SVG's stroke weight and set its navbar height to 34px, about 10% larger than the previous 31px size
+
+## 70. Simplified Navbar Header
+
+- Removed the top scrolling ticker and separate icon so the wordmark stands alone
+- Reduced public page top offsets to match the shorter fixed navbar
+
+## 71. Dynamic Jam Detail Experience
+
+- Added canonical Jam title/category fields plus dynamic tagline, audience badge, roadmap, takeaways, terminal preview, CTA, attendee count, and Discord-access content.
+- Added the idempotent `npm run db:migrate-jams` migration to convert legacy `heading`/`category` values and initialize the new fields; readers also tolerate legacy Jam records before migration.
+- Expanded the admin create/edit form with repeatable roadmap/takeaway inputs and terminal preview controls.
+- Rebuilt Jam detail pages around MongoDB IDs with legacy slug lookup preserved; added conditional roadmap, takeaway, and terminal sections with responsive neobrutalist styling.
+- Verified: Jam schema compatibility checks, project lint (0 errors; existing warnings remain), typecheck, and production build.
+
+## 72. Jam Slugs and Admin Readability
+
+- Switched public Jam links to title-only slugs and made create/edit regenerate the slug from the Jam title; ID lookups and existing stored slugs remain supported.
+- Refined admin navigation, registration dashboard and Jam form sizing with more balanced spacing, stronger labels, and subtle card elevation.
+- Added auto-dismissing floating success/error toasts for Jam create/update, attendance changes, and admin notifications.
+- Verified: lint (0 errors; existing warnings remain), typecheck, and diff formatting. Production build was not rerun in this pass.
+
+## 73. Softer Jam Detail Palette
+
+- Added a muted blue-lavender gradient and softer badge/card surfaces to the public Jam detail page.
+- Replaced blurred elevations with restrained 2px hard-edged black shadows.
+- Verified: Jam detail ESLint, project typecheck, and diff formatting.
+
+## 74. Sharp Jam Page Corners
+
+- Set Jam detail cards, badges, image, and registration callouts to a consistent 2px border radius.
+- Verified: targeted ESLint, project typecheck, and diff formatting.

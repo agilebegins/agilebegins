@@ -21,7 +21,7 @@ export default async function JamsSessionsPage() {
   return (
     <>
       <Navbar />
-      <main className="w-full pt-[7.5rem] bg-surface min-h-screen">
+      <main className="w-full pt-24 bg-surface min-h-screen">
         <div className="flex flex-col w-full">
           <WorkshopsHero featuredJam={jams[0]} />
           <Ticker />
