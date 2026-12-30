@@ -5,6 +5,7 @@ import { env } from "@/lib/env";
 import { Anton, Newsreader, Plus_Jakarta_Sans, Space_Mono, Yesteryear, Geist } from "next/font/google";
 import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
+import { Analytics } from "@vercel/analytics/next"
 
 const geist = Geist({
   subsets: ["latin"],
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable, calSans.variable, anton.variable, newsreader.variable, plusJakartaSans.variable, spaceMono.variable, yesteryear.variable)}>
       <body suppressHydrationWarning>
         {children}
+        <Analytics />
       </body>
     </html>
   );
