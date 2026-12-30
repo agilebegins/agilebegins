@@ -74,13 +74,13 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: siteName,
-  icons: {
-    // Main app mark as the browser-tab favicon.
-    icon: "/logos/main-icon.png",
-    // Same mark for Apple touch / home-screen surfaces.
-    apple: "/logos/main-icon.png",
-    shortcut: "/logos/main-icon.png",
-  },
+  icons: [
+    // Browser-tab favicon (web-only app — no Apple / Android app variants).
+    { rel: "icon", type: "image/svg+xml", url: "/favicon.svg" },
+    { rel: "icon", type: "image/png", sizes: "32x32", url: "/favicon-32x32.png" },
+    { rel: "icon", type: "image/png", sizes: "16x16", url: "/favicon-16x16.png" },
+    { rel: "icon", url: "/favicon.ico" },
+  ],
   openGraph: {
     type: "website",
     siteName,
