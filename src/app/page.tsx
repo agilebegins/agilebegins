@@ -1,5 +1,4 @@
 
-import Navbar from "@/components/home/Navbar";
 import Hero from "@/components/home/Hero";
 import Ticker from "@/components/home/Ticker";
 import FourPillars from "@/components/home/FourPillars";
@@ -14,7 +13,6 @@ import Footer from "@/components/home/Footer";
 export default function Page() {
   return (
     <>
-      <Navbar />
       <main className="w-full pt-24 bg-surface min-h-screen">
         <div className="flex flex-col w-full">
           <Hero />

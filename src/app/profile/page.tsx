@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AuthHeader } from "@/app/AuthHeader";
 import { LogoutLink } from "@/app/LogoutLink";
 import BuilderProfileExperience from "@/components/app/BuilderProfileExperience";
 import { loadGithubActivity, type GithubActivity } from "@/lib/githubActivity";
@@ -255,13 +254,12 @@ export default async function ProfilePage() {
       : user.githubUsername;
 
   return (
-    <main className="min-h-screen bg-surface px-4 py-8 sm:px-6 sm:py-10">
+    <main className="min-h-screen bg-surface px-4 py-8 mt-12 sm:px-6 sm:py-10">
       <div className="mx-auto w-full max-w-5xl">
-        <div className="flex items-center justify-between gap-4">
-          <AuthHeader />
+        <div className="flex justify-end mb-6">
           <LogoutLink
             label="Log out"
-            className="shrink-0 rounded border border-border-dark/20 px-3 py-2 text-xs font-medium text-on-surface-variant transition hover:border-border-dark hover:text-ink"
+            className="rounded border border-border-dark/20 px-3 py-2 text-xs font-medium text-on-surface-variant transition hover:border-border-dark hover:text-ink"
           />
         </div>
 

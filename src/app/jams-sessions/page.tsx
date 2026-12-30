@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import Ticker from "@/components/home/Ticker";
 import WorkshopsHero from "@/components/jams-sessions/WorkshopsHero";
@@ -20,7 +19,6 @@ export default async function JamsSessionsPage() {
   const jams = await jamService.listPublic();
   return (
     <>
-      <Navbar />
       <main className="w-full pt-24 bg-surface min-h-screen">
         <div className="flex flex-col w-full">
           <WorkshopsHero featuredJam={jams[0]} />
