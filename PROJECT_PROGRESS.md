@@ -595,3 +595,11 @@ Legend: âœ… Done Â· ðŸ”„ In progress Â· â¬œ Pending
 
 - Set Jam detail cards, badges, image, and registration callouts to a consistent 2px border radius.
 - Verified: targeted ESLint, project typecheck, and diff formatting.
+
+## 75. Browser Favicon (`public/favicons-icons/` -> site root)
+
+- Copied the browser-only favicons from `public/favicons-icons/` into the site root: `favicon.svg`, `favicon.ico`, `favicon-32x32.png`, `favicon-16x16.png`.
+- `src/app/layout.tsx` `metadata.icons` now declares browser-tab icons only: SVG first, then `sizes: "32x32"` / `"16x16"` PNG fallbacks, then `favicon.ico` for older browsers.
+- No `apple-touch-icon`, `site.webmanifest`, `android-chrome-*`, or `maskable-icon` — Agile Begins is a web-only app with no Apple/Android app, so those surfaces stay out of the markup. The source files remain in `public/favicons-icons/` untouched.
+- Replaced the previous `/logos/main-icon.png` icon / apple / shortcut references (1254×1254, 917 KB — too heavy for a browser-tab icon) with the optimized favicon set. Social images (`openGraph.images`, `twitter.images`) still use `/logos/main-icon.png`.
+- Verified: `lint` (0 errors; pre-existing warnings unchanged), `typecheck`, and production `build` all pass.
