@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import CampusHQExperience from "@/components/college-hqs/CampusHQExperience";
 import { getSessionUser } from "@/middlewares/auth";
@@ -24,7 +23,6 @@ export default async function CollegeHQsPage() {
 
   return (
     <>
-      <Navbar />
       <main className="min-h-screen w-full bg-surface pt-24">
         <CampusHQExperience
           campus={campus}

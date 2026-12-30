@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import Hero from "@/components/student-pros/Hero";
 import HowToJoin from "@/components/student-pros/HowToJoin";
@@ -29,7 +28,6 @@ export const metadata: Metadata = {
 export default function StudentProsPage() {
   return (
     <>
-      <Navbar />
       <main className="w-full pt-24 bg-surface min-h-screen">
         <div className="flex flex-col w-full">
           <Hero />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Navbar from "@/components/home/Navbar";
 import Footer from "@/components/home/Footer";
 import JamRegistrationForm from "@/components/jams-sessions/JamRegistrationForm";
 import { getSessionUser } from "@/middlewares/auth";
@@ -56,7 +55,6 @@ export default async function JamDetailsPage({ params }: JamPageProps) {
 
   return (
     <>
-      <Navbar />
       <main className="min-h-screen bg-gradient-to-br from-[#eef4ff] via-[#fbfcff] to-[#f3f0ff] px-gutter pb-space-3xl pt-[6.5rem]">
         <article className="mx-auto w-full max-w-7xl">
           <Link
